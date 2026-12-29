@@ -1,0 +1,103 @@
+.press-layer,.lever-layer,.chrome-shine,.pencil-layer {
+  display:none;
+  pointer-events:none;
+  position:absolute;
+  background-size:100% 100%;
+}
+.typing-window {position:relative;flex:1;min-height:0;margin:6px 0}
+.typing-window .reply-editor,.typing-window .typed-preview {
+  position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;
+  font:600 clamp(16px,2.7cqw,23px)/1.16 'Times New Roman',serif;
+  letter-spacing:-.025em;white-space:pre-wrap;overflow-wrap:anywhere;
+}
+.reply-paper:has(.reply-tones) .typed-preview {font-size:clamp(16px,2.45cqw,20px)}
+.typed-preview {pointer-events:none;overflow:hidden}
+.typed-preview div::after {content:"";display:inline-block;height:.9em;width:2px;background:#b62508}
+.mechanical-keys span {
+  opacity:0;position:absolute;width:3.33333%;height:3.11111%;translate:-50% -50%;
+  border-radius:50%;background-size:3000% 3214.286%;pointer-events:auto;
+}
+.include-now {position:relative}
+.review .include-now input {appearance:none;border:1px solid #756757;border-radius:3px;background:#fff8}
+.ink-tick {position:absolute;width:25px;height:24px;left:0;top:50%;translate:0 -55%;pointer-events:none;visibility:hidden}
+.ink-tick path {stroke:#b32508;stroke-width:3;stroke-linecap:round;fill:none}
+.include-now input:checked + .ink-tick {visibility:visible}
+.copy-stamp {
+  position:absolute;top:39%;left:50%;translate:-50% -50%;rotate:-10deg;
+  color:#be3518;border:4px double currentColor;background:#fff1dadd;z-index:5;
+  font:bold 27px var(--mono);text-transform:uppercase;letter-spacing:.1em;
+  padding:6px 12px;pointer-events:none;opacity:0;
+}
+@media (forced-colors:active) {
+  .review .include-now input {appearance:auto}
+  .ink-tick {display:none}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .press .hardware {clip-path:polygon(0 39%,17% 39%,17% 50%,79% 50%,79% 40%,86.9% 40%,84% 54%,88% 54%,90% 40%,100% 40%,100% 100%,0 100%)}
+  .press-layer,.lever-layer,.chrome-shine {display:block;inset:0}
+  .press-layer {clip-path:polygon(17% 0,84% 0,79% 50%,17% 50%)}
+  .lever-layer {transform-origin:86% 53%;clip-path:polygon(84% 20%,97% 20%,97% 35%,90% 38%,88% 54%,84% 54%,87% 34%,84% 32%)}
+  .press .handle {z-index:2}
+  .press.feeding .press-layer,.press.waiting .press-layer {animation:reel .43s cubic-bezier(.48,0,.62,1) forwards}
+  .press.feeding .in-slip,.press.waiting .in-slip {animation:reel-message .43s ease-in forwards}
+  @keyframes reel {to{background-position:0 32cqw;opacity:.1}}
+  @keyframes reel-message {to{translate:0 85%;clip-path:inset(0 0 100%)}}
+  .press-layer {background-repeat:no-repeat}
+  .press.waiting .hardware {animation:motor .18s linear infinite}
+  @keyframes motor {25%{translate:.45px -.65px}75%{translate:-.45px .65px}}
+  .chrome-shine {
+    background:linear-gradient(115deg,transparent 38%,#fffb 50%,transparent 62%) no-repeat;
+    background-size:40% 100%;background-position:var(--shine,0%) 0;
+    clip-path:polygon(25% 55%,74% 55%,74% 72%,70% 72%,70% 59%,29% 59%,29% 72%,25% 72%);
+    transition:background-position .28s,opacity .25s;opacity:0;
+  }
+  .press:hover .chrome-shine {opacity:.62}
+  .press .ink-copy mark {animation:marker-pass .62s .23s backwards;background-repeat:no-repeat}
+  @keyframes marker-pass {from{background-size:0% 100%}to{background-size:100% 100%}}
+  .press .in-slip,.clipboard-paper,.reply-paper {translate:var(--depth-x,0px) var(--depth-y,0px);transition:translate .28s ease-out}
+  .copy-stamp {animation:stamp-copy 1.2s both}
+  @keyframes stamp-copy {
+    0% {scale:1.85;opacity:0}
+    14% {scale:.94;opacity:1}
+    23%,70% {scale:1;opacity:1}
+    100% {opacity:0}
+  }
+  .include-now input:checked + .ink-tick path {stroke-dasharray:42;animation:tick-in .34s ease-out}
+  @keyframes tick-in {from{stroke-dashoffset:42}to{stroke-dashoffset:0}}
+  .question-preview {overflow:clip;overflow-clip-margin:4px}
+  .question-preview p[data-back] {animation:question-turn .36s var(--ease-spring)}
+  .question-preview p[data-back=true] {--question-start:-36px}
+  @keyframes question-turn {from{opacity:0;translate:var(--question-start,36px) 0}}
+  .review .sheet mark.on {animation:source-ink .4s both}
+  @keyframes source-ink {from{box-shadow:0 0 transparent}to{box-shadow:0 3px #d22e0d}}
+  .typewriter-scene[data-busy=true] .mechanical-keys span:nth-child(4n) {animation:key-wait 1s infinite}
+  .typewriter-scene[data-busy=true] .mechanical-keys span:nth-child(3n) {animation:key-wait .83s .3s infinite}
+  @keyframes key-wait {12% {opacity:1;transform:translateY(22%);filter:brightness(1.6)}}
+  @media(hover:hover) {
+    .mechanical-keys span {transition:transform .14s,filter .14s,box-shadow .14s}
+    .mechanical-keys span:hover {opacity:1;transform:translateY(23%) scale(.96);filter:brightness(1.35);box-shadow:0 -2px 1px #210f07}
+    .clipboard-hardware {clip-path:inset(0 18.3% 0 0)}
+    .pencil-layer {
+      display:block;width:148%;height:136%;left:-24%;top:-19%;
+      pointer-events:auto;clip-path:inset(29% 12% 23% 81.6%);
+      transform-origin:83% 50%;transition:rotate .35s var(--ease-spring);
+      filter:contrast(1.07) saturate(1.32);
+    }
+    .pencil-layer:hover {rotate:-4deg}
+    @media(min-width:901px){.pencil-layer{width:125%;height:auto;aspect-ratio:3/4;left:-12.5%;top:-11%}}
+    @media(max-width:580px){.pencil-layer{width:168%;left:-34%}}
+  }
+  html[data-direction=return-sheet] .clipboard-paper {view-transition-name:brief-sheet}
+  html[data-direction=return-sheet]::view-transition-group(brief-sheet) {z-index:5;animation-duration:.84s}
+  html[data-direction=return-sheet]::view-transition-new(brief-sheet) {
+    background:var(--grain),#f7ebd5;outline:14px solid #f7ebd5;
+    animation:fly-sheet .84s reverse both;mix-blend-mode:normal;
+  }
+  html[data-direction=return-sheet]::view-transition-old(root){animation:desk-reveal .84s reverse both}
+  html[data-direction=return-sheet]::view-transition-new(root){animation:desk-retreat .84s reverse both}
+  html[data-direction=unprint] .press-nav {view-transition-name:none}
+  html[data-direction=unprint]::view-transition {background:#eb3915}
+  html[data-direction=unprint]::view-transition-group(root) {background:center / min(65vw,520px) auto no-repeat url("/press-stamp.svg")}
+  html[data-direction=unprint]::view-transition-old(root){animation:ink-reveal .72s reverse both;mix-blend-mode:normal}
+  html[data-direction=unprint]::view-transition-new(root){animation:ink-wipe .72s reverse both;mix-blend-mode:normal}
+}

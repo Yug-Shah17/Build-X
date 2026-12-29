@@ -1,0 +1,632 @@
+main {
+  background:linear-gradient(121deg,#eddac94d,transparent 18%,#fff9f660 35%,#eee0d555 62%,transparent),#f8f1e9;
+  color:#151210;
+  font-family:Arial,Helvetica,sans-serif;
+}
+main {--red:#eb3915;--dark:#1d1917;--thin:1px solid #21150e80;--page:min(94vw,1660px)}
+main::before{opacity:.56}
+.press-nav,.press-page {width:var(--page);margin:auto}
+.press-nav,.brand,.nav-targets,.press-caption,.press-caption span,.eyebrow,.slip-top,.slip-base,.margin-note button{display:flex;align-items:center}
+.press-nav {height:clamp(68px,8.7svh,94px);justify-content:space-between;border-bottom:var(--thin);position:relative;z-index:4}
+.brand {font-size:clamp(25px,2.55vw,44px);font-weight:850;letter-spacing:-.065em;gap:.38em}
+.brand span{width:1em;height:1.25em;background:linear-gradient(140deg,#ff5025,#ec2f05 51%,#ff4914 52%,#c82300);clip-path:polygon(0 0,72% 0,95% 20%,95% 40%,80% 49%,100% 65%,100% 83%,76% 100%,0 100%)}
+.brand span:after{content:"";display:block;height:100%;background:#ca270366;clip-path:polygon(74% 1%,74% 49%,0 49%,0 99%,74% 49%)}
+.nav-targets {gap:clamp(18px,4.15vw,74px);font-size:clamp(14px,1.34vw,22px);letter-spacing:-.025em}
+.nav-targets button{min-height:40px;letter-spacing:inherit}
+.nav-targets button[aria-current]:before{content:"";width:.58em;height:.58em;background:var(--red);border-radius:50%}
+.open-key{border:1.6px solid;border-radius:9px;padding:.48em .9em}
+.press-nav button:hover,.press button:hover,.margin-note button:hover{text-decoration:none;color:#a4250b}
+.open-key:hover{background:#fff9}
+.mobile-menu{display:none}
+.press-page{min-height:calc(100svh - clamp(68px,8.7svh,94px));display:flex;flex-direction:column}
+.press-scene{display:grid;grid-template-columns:32% 68%;grid-template-rows:auto auto;flex:1;align-content:center;position:relative}
+.pitch,.margin-note{grid-column:1;position:relative;z-index:1;align-self:end;pointer-events:none}
+.pitch{padding-top:2.5vw}
+.eyebrow{font:bold clamp(13px,1.45vw,25px)/1.3 var(--mono);letter-spacing:.12em;gap:.6em}
+.eyebrow svg{color:var(--red);width:2em;height:2em;margin-left:-.3em}
+.pitch h1{font:700 min(9.6vw,169px)/.79 'Times New Roman',serif;letter-spacing:-.058em;word-spacing:.025em;margin:.2em 0 .42em -.04em;white-space:nowrap}
+.pitch h1 em{position:relative;display:inline-block;letter-spacing:-.054em}
+.pitch h1 svg{position:absolute;left:.02em;bottom:-.32em;width:92%}
+.pitch p{font-size:clamp(17px,1.72vw,30px);line-height:1.3;letter-spacing:-.036em;max-width:18em;font-weight:500}
+.margin-note{grid-row:2;align-self:start;margin:clamp(25px,3.6vw,64px) 0 2vw;min-height:6.4vw}
+.margin-note button{pointer-events:auto;font-size:clamp(14px,1.38vw,24px);gap:.5em;max-width:100%;text-align:left;letter-spacing:-.035em}
+.margin-note button:before{content:"";width:1.4em;height:2px;background:currentColor;flex:none}
+.margin-note mark{font-weight:800;padding:.07em .25em;white-space:nowrap;max-width:12ch;overflow:hidden;text-overflow:ellipsis}
+.margin-note p {font:italic bold clamp(18px,2vw,35px)/1.13 'Times New Roman',serif;letter-spacing:-.04em;margin-top:.45em}
+.press {grid-area:1/2/3/3;width:min(111%,111svh);min-width:94%;align-self:center;justify-self:center;position:relative;aspect-ratio:1448/1086;container-type:inline-size}
+.hardware{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply;pointer-events:none;user-select:none}
+.press-page{overflow:clip;overflow-clip-margin:2.9vw}
+.press{mix-blend-mode:multiply}
+.press .handle{position:absolute;top:22.3%;left:85.8%;width:8.8%;aspect-ratio:1;border-radius:50%;cursor:pointer}
+.handle:hover{box-shadow:0 0 0 4px #fcf0dd99,0 0 0 6px #19110d42}
+.in-slip{position:absolute;top:8%;left:21.6%;width:57%;height:39%;display:flex;flex-direction:column;transform:skew(-3deg)}
+.slip-top,.slip-base{gap:1.3cqw;font-size:clamp(13px,1.85cqw,23px);line-height:1.2}
+.slip-top{border-bottom:1.5px dashed #35241dac;padding-bottom:1.3cqw}
+.slip-top label{margin-right:auto;text-transform:uppercase;font:bold italic 1em var(--mono);letter-spacing:.05em}
+.slip-top svg,.slip-base svg{width:1.12em;height:1.12em}
+.slip-base {justify-content:space-between;font-size:clamp(12px,1.68cqw,22px)}
+.slip-top button,.slip-base button{min-height:26px;gap:.32em}
+.ink-field{position:relative;flex:1;margin:1.6cqw 0;min-height:0;font:clamp(16px,2.4cqw,27px)/1.22 Georgia,serif;letter-spacing:-.035em}
+.ink-field.compact{font:600 4.3cqw/1.19 'Times New Roman',serif;letter-spacing:-.042em}
+.ink-copy,.ink-field textarea{box-sizing:border-box;position:absolute;inset:0;display:block;height:100%;width:100%;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal;tab-size:4;letter-spacing:inherit;font:inherit;line-height:inherit;resize:none;padding:0;border:0;scrollbar-width:none;overflow:auto}
+.ink-copy{pointer-events:none;overflow:hidden}
+.ink-field textarea{color:transparent;caret-color:#171313;background:transparent}
+.ink-field textarea::selection{background:#447ac738;color:transparent}
+.ink-field textarea::placeholder{color:#675649;font:normal .8em/1.3 Georgia,serif}
+.ink-field textarea:focus{outline:1.5px solid #93310a9e;outline-offset:4px;border-radius:2px}
+.press-page mark{border:0;color:inherit;background:linear-gradient(176deg,transparent 9%,var(--stroke) 17% 87%,transparent 97%);border-radius:.45em .23em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.yellow{--stroke:#ffda58cc}.blue{--stroke:#94bcf0b8}.pink{--stroke:#ff9383c9}
+.ink-copy .chosen{text-decoration:underline #df3918 .07em;text-underline-offset:.05em}
+.out-slip{position:absolute;top:71%;left:30%;width:37.5%;display:grid;gap:1.2cqw;justify-items:start;font:600 clamp(12px,1.68cqw,20px)/1.2 var(--mono)}
+.out-slip .print-key{border-radius:.38em;min-height:6.6cqw;width:100%;background:#161514;color:#fff;font:700 2.4cqw/1.18 Arial,sans-serif;letter-spacing:-.03em;box-shadow:0 3px 0 #080808,0 5px 7px #160e0b2b;gap:1.2cqw}
+.print-key svg{width:1.3em;height:1.3em}
+.press .print-key:hover{background:#302420;color:white}
+.press .print-key:active{transform:translateY(2px);box-shadow:none}
+.cycle{min-height:26px;text-align:left}
+.press-caption{border-top:var(--thin);justify-content:space-between;min-height:clamp(54px,6.4svh,72px);font-size:clamp(13px,1.1vw,18px);gap:1em;letter-spacing:-.02em}
+.press-caption span{gap:10px}
+.press-caption svg{width:1.45em;flex:none}
+.print-error{color:#982709;text-align:center;font-weight:bold;padding:10px}
+main dialog{background:#fff9f2;border:1px solid #cec0ae;color:#191716;border-radius:12px}
+main dialog input,main dialog textarea{width:100%;border:1px solid #aa9b87;padding:12px;margin:14px 0}
+main dialog textarea{height:45vh}
+main dialog .scenario{width:100%;display:block;text-align:left;padding:14px 0;line-height:1.44;font-weight:400;border:0;border-top:1px solid #c4b8aa;border-radius:0}
+.scenario b{display:block;margin-bottom:4px}
+.workspace.follow{margin-top:32px}
+@media(prefers-reduced-motion:no-preference){
+  .feeding .out-slip{animation:eject .44s ease-out}
+  .press.waiting:after,.press.feeding:after{content:"";position:absolute;left:77.6%;top:68.5%;width:2.4%;aspect-ratio:1;background:#fffecd;box-shadow:0 0 16px 5px #ffae00;border-radius:50%;animation:lamp .6s infinite alternate}
+  @keyframes eject{from{transform:translateY(-2cqw)}}
+  @keyframes lamp{to{opacity:.15}}
+}
+@media(max-width:980px){
+ .nav-targets{gap:18px}
+ .press-scene{grid-template-columns:34% 66%}
+ .pitch h1{font-size:10vw}
+ .pitch p{font-size:16px}
+ .margin-note button{font-size:14px}
+ .margin-note p{font-size:17px}
+ .press-caption{font-size:12px}
+}
+@media(max-width:800px){
+ .press-nav,.press-page{width:91vw}
+ .press-nav{height:60px}
+ .mobile-menu{display:flex;min-height:42px;width:42px}
+ .nav-targets{display:none}
+ .nav-targets.visible-nav{display:grid;position:absolute;top:100%;right:0;padding:14px;gap:6px;background:#fffaf5;border:1px solid #b8b0a7;border-radius:12px;box-shadow:0 8px 24px #36140b26;min-width:220px}
+ .press-scene{grid-template-columns:100%;grid-template-rows:auto auto auto;justify-items:center;align-content:start}
+ .pitch,.margin-note{width:min(100%,540px)}
+ .pitch{padding:24px 0 18px}
+ .eyebrow{font-size:11px}
+ .pitch h1{font-size:clamp(40px,11.8vw,68px);letter-spacing:-.06em;line-height:1.04;margin:.14em 0 .42em}
+ .pitch h1 br{display:none}
+ .pitch h1 em{margin-left:.19em}
+ .pitch h1 svg{bottom:-.16em}
+ .pitch p{font-size:clamp(15px,3.9vw,18px);max-width:35ch}
+ .press{grid-area:2/1;min-width:0;width:min(108%,580px);margin-top:max(0px,calc(211px - 37vw));margin-bottom:32px}
+ .in-slip{left:7%;width:77%;height:max(203px,39cqw);top:auto;bottom:50.5%;padding:13px 16px 10px;border:1px solid #d7c9b8;border-radius:5px 5px 0 0;background:var(--grain),#fffaf4;box-shadow:0 4px 10px #341a1014;transform:skew(-1deg)}
+ .slip-top{padding-bottom:6px;font-size:12px}
+ .ink-field.compact{font-size:clamp(17px,5.1vw,26px)}
+ .ink-field{margin:10px 0;font-size:16px}
+ .out-slip{left:21%;width:56%;top:68%;background:var(--grain),linear-gradient(#c7b6a4,#fffbf6 13%);padding:17px 7px 13px;justify-items:center;box-shadow:0 5px 6px #200e0421;gap:4px;font-size:11px}
+ .out-slip:after{content:"";position:absolute;bottom:-4px;width:100%;height:5px;background:conic-gradient(from 135deg at top,#fffbf6 90deg,transparent 0) 0 0/10px 5px}
+ .out-slip .print-key{font-size:clamp(12px,3.5vw,18px);min-height:44px;gap:4px}
+ .margin-note{grid-area:3/1;margin:14px 0 24px;min-height:0}
+ .margin-note p{font-size:20px}
+ .press-caption{padding:12px 0}
+ .press-caption span+span{display:none}
+ .slip-base span{font-size:10px}
+}
+@media(max-width:410px){
+ .press{margin-bottom:calc(140px - 23vw)}
+ .in-slip{padding-inline:10px}
+ .slip-top button,.slip-base button{gap:2px}
+ .slip-base{font-size:11px}
+}
+@media(forced-colors:active){
+ .ink-copy{display:none}
+ .ink-field textarea{color:CanvasText;caret-color:CanvasText}
+ .in-slip,.out-slip{background:Canvas}
+}
+
+/* === Motion & hover polish (append-only, zero layout changes) === */
+/* ============================================================
+   press-motion.css — BriefReady Page 1 compositor-only motion
+   Layer this file AFTER app/press.css.
+   Every animation uses transform, opacity, clip-path,
+   stroke-dashoffset, or box-shadow ONLY.
+   NO changes to position, top, left, width, height,
+   padding, margin, font, or layout — anywhere.
+   ============================================================ */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* ----------------------------------------------------------
+     1. Damped spring physics easing custom property
+     ---------------------------------------------------------- */
+  :root {
+    --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* ----------------------------------------------------------
+     8. Compositor-only motion discipline (enforcement)
+        Re-declare that every animated property in this layer
+        is restricted to the compositor-safe set.
+     ---------------------------------------------------------- */
+  .press *,
+  .press *::before,
+  .press *::after {
+    /* will-change is a hint, not a layout property */
+    will-change: transform, opacity, clip-path, stroke-dashoffset, box-shadow;
+  }
+
+  /* ----------------------------------------------------------
+     2. Staggered choreography on mount
+        .pitch > *, .margin-note, .nav-targets button
+        35-50ms stagger — opacity + translateY(10px) -> 0
+     ---------------------------------------------------------- */
+  @keyframes settle-up {
+    0% {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .nav-targets button {
+    animation: settle-up 0.4s var(--ease-spring) both;
+  }
+  .nav-targets button:nth-child(1) { animation-delay: 0ms; }
+  .nav-targets button:nth-child(2) { animation-delay: 40ms; }
+  .nav-targets button:nth-child(3) { animation-delay: 80ms; }
+  .nav-targets button:nth-child(4) { animation-delay: 120ms; }
+  .nav-targets button:nth-child(5) { animation-delay: 160ms; }
+  .nav-targets button:nth-child(6) { animation-delay: 200ms; }
+
+  .pitch > * {
+    animation: settle-up 0.65s var(--ease-spring) both;
+  }
+  .pitch > *:nth-child(1) { animation-delay: 250ms; }
+  .pitch > *:nth-child(2) { animation-delay: 380ms; }
+  .pitch > *:nth-child(3) { animation-delay: 520ms; }
+
+  .margin-note {
+    animation: settle-up 0.6s var(--ease-spring) both;
+    animation-delay: 720ms;
+  }
+
+  /* ----------------------------------------------------------
+     3. One-shot SVG path draw-on
+        .pitch h1 svg path — stroke-dasharray / stroke-dashoffset
+     ---------------------------------------------------------- */
+  @keyframes draw-path {
+    0% {
+      stroke-dashoffset: 1000;
+      opacity: 0;
+    }
+    10% {
+      opacity: 1;
+    }
+    100% {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+  }
+
+  .pitch h1 svg path {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    animation: draw-path 1.6s var(--ease-spring) 0.3s both;
+  }
+
+  /* Fast whip slash reveal for the vermilion underline */
+  .pitch h1 svg {
+    transform-origin: left center;
+    animation: slash-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) 1.05s both;
+  }
+  @keyframes slash-in {
+    0% {
+      clip-path: inset(0 100% 0 0);
+      transform: scaleX(0.92) skewX(-8deg);
+      opacity: 0;
+    }
+    15% {
+      opacity: 1;
+    }
+    100% {
+      clip-path: inset(0 0 0 0);
+      transform: scaleX(1) skewX(0deg);
+      opacity: 1;
+    }
+  }
+
+  /* ----------------------------------------------------------
+     4. Tactile press detent on .print-key and .open-key
+        hover: subtle lift translateY(-1px) + crisp shadow
+        :active: translateY(2px) + shadow collapse
+     ---------------------------------------------------------- */
+  .print-key,
+  .open-key {
+    transition:
+      transform 0.18s var(--ease-spring),
+      box-shadow 0.18s var(--ease-spring),
+      opacity 0.18s var(--ease-spring);
+    box-shadow:
+      0 2px 0 rgba(0, 0, 0, 0.18),
+      0 4px 12px rgba(0, 0, 0, 0.12);
+  }
+
+  .print-key:hover,
+  .open-key:hover {
+    transform: translateY(-1px);
+    box-shadow:
+      0 3px 0 rgba(0, 0, 0, 0.16),
+      0 6px 18px rgba(0, 0, 0, 0.14);
+  }
+
+  .print-key:active,
+  .open-key:active {
+    transform: translateY(2px);
+    box-shadow:
+      0 0 0 rgba(0, 0, 0, 0),
+      0 1px 4px rgba(0, 0, 0, 0.08);
+  }
+
+  /* ----------------------------------------------------------
+     5. View-transition-friendly fade/settle
+     ---------------------------------------------------------- */
+  .press-nav{view-transition-name: masthead}
+  ::view-transition-group(masthead){z-index:3;animation-duration:.32s}
+  ::view-transition-old(root){animation:turn-away .42s cubic-bezier(.4,0,.22,1) both}
+  ::view-transition-new(root){animation:paper-arrival .56s cubic-bezier(.16,.82,.22,1) both}
+  html[data-direction="back"]{--away:4%;--enter:-7%;--tilt:-.8deg}
+  @keyframes turn-away{
+    to{transform:translateX(var(--away,-4%)) scale(.97);opacity:0;filter:blur(3px)}
+  }
+  @keyframes paper-arrival{
+    from{transform:translate(var(--enter,7%),14px) rotate(var(--tilt,.8deg)) scale(.985);opacity:0}
+    48%{opacity:1}
+    to{transform:none;opacity:1}
+  }
+
+  /* ----------------------------------------------------------
+     6. Spotlight dimming on .ink-copy:has(mark:hover)
+        Non-hovered marks dim to opacity 0.42
+     ---------------------------------------------------------- */
+  .ink-copy mark {
+    transition: opacity 0.25s var(--ease-spring);
+  }
+
+  .ink-copy:has(mark:hover) mark:not(:hover) {
+    opacity: 0.42;
+  }
+
+  /* ----------------------------------------------------------
+     7. Fine-pointer micro-parallax hover on .press .handle
+        Gentle rotate(-10deg) on hover, spring return
+        + subtle .press hardware lift
+     ---------------------------------------------------------- */
+  .press .handle {
+    transform-origin: top center;
+    transition: transform 0.5s var(--ease-spring);
+  }
+
+  .press .handle:hover {
+    transform: rotate(-10deg);
+    box-shadow: 0 0 0 3px #eb3915cc, 0 0 18px #eb391544;
+  }
+
+  .press {
+    transition: transform 0.4s var(--ease-spring);
+  }
+
+  .press:hover {
+    transform: translateY(-2px);
+  }
+
+  /* ----------------------------------------------------------
+     9. Smooth vertical paper-feed glide on .in-slip and .out-slip
+        (zero clip-path slicing or shortening)
+     ---------------------------------------------------------- */
+  @keyframes paper-glide-in {
+    0% {
+      transform: translateY(-10px);
+      opacity: 0;
+    }
+    100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  .in-slip {
+    animation: paper-glide-in 0.6s var(--ease-spring) 0.35s both;
+  }
+
+  .out-slip {
+    animation: paper-glide-in 0.6s var(--ease-spring) 0.72s both;
+  }
+
+  /* ----------------------------------------------------------
+     10a. Soft active dot pulse on .nav-targets button
+          [aria-current]:before
+     ---------------------------------------------------------- */
+  .nav-targets button[aria-current]::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 8px;
+    background: currentColor;
+    animation: dot-pulse 2s var(--ease-spring) infinite;
+  }
+
+  @keyframes dot-pulse {
+    0%, 100% {
+      transform: scale(1);
+      opacity: 0.7;
+      box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.15);
+    }
+    50% {
+      transform: scale(1.15);
+      opacity: 1;
+      box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.05);
+    }
+  }
+
+  /* Clean arrow glide + warm vermilion ring on .print-key hover (no sheen, no shrinking) */
+  .print-key svg {
+    transition: transform 0.22s var(--ease-spring);
+  }
+  /* Solid black key, zero orange ring, zero height shortening — wave pop on each letter */
+  .press .print-key:hover {
+    background: #161514;
+    color: #fff;
+    transform: none;
+    box-shadow: 0 3px 0 #080808, 0 5px 7px #160e0b2b;
+  }
+  .print-key-label {
+    display: inline-flex;
+    align-items: center;
+  }
+  .wave-char {
+    display: inline-block;
+    transition: transform 0.2s var(--ease-spring);
+  }
+  @keyframes letter-pop {
+    0%   { transform: translateY(0) scale(1); }
+    40%  { transform: translateY(-4px) scale(1.14); }
+    100% { transform: translateY(0) scale(1); }
+  }
+  .press .print-key:hover .wave-char {
+    animation: letter-pop 0.42s var(--ease-spring) both;
+    animation-delay: calc(var(--i) * 18ms);
+  }
+  .press .print-key:hover svg {
+    transform: translateX(4px);
+  }
+
+  /* ----------------------------------------------------------
+     11. Secondary nav underline draw-in & tactile slip controls
+     ---------------------------------------------------------- */
+  .nav-targets button:not(.open-key) {
+    position: relative;
+  }
+  .nav-targets button:not(.open-key)::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 4px;
+    height: 1.5px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.25s var(--ease-spring);
+  }
+  .nav-targets button:not(.open-key):hover::after {
+    transform: scaleX(1);
+  }
+
+  .slip-top button,
+  .slip-base button {
+    transition: transform 0.16s var(--ease-spring), opacity 0.16s var(--ease-spring);
+  }
+  .slip-top button:hover,
+  .slip-base button:hover {
+    transform: translateY(-1px);
+  }
+  .slip-top button:active,
+  .slip-base button:active {
+    transform: translateY(1px);
+  }
+
+  /* Crisp focus glow & editorial selection */
+  .ink-field textarea:focus-visible {
+    outline: 1.5px solid #bd2809b3;
+    outline-offset: 4px;
+    box-shadow: 0 0 0 4px #eb391518;
+  }
+  .press-page ::selection {
+    background: #ffda5888;
+    color: #151210;
+  }
+
+  .handle-hint {
+    position: absolute;
+    left: 50%;
+    top: -18px;
+    transform: translateX(-50%);
+    font: 700 10px/1 var(--mono, monospace);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #151210;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0.78;
+  }
+
+  /* Grounded shadow under the output receipt slip */
+  .out-slip {
+    filter: drop-shadow(0 10px 14px rgba(21, 18, 16, 0.14));
+  }
+
+  /* Smooth crossfade when lever cycles examples */
+  .ink-copy mark,
+  .margin-note p {
+    transition: opacity 0.25s var(--ease-spring), transform 0.25s var(--ease-spring);
+  }
+
+  /* Keep printed BriefReady logo clear on narrow phones */
+  @media (max-width: 800px) {
+    .out-slip {
+      top: 76%;
+    }
+  }
+
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  html[data-direction="print"] .press-nav{view-transition-name:none}
+  html[data-direction="print"]::view-transition{
+    background:linear-gradient(112deg,#ff5923,#ed3509 54%,#d52b06);
+    pointer-events:none;
+  }
+  html[data-direction="print"]::view-transition-group(root){
+    background:center / min(65vw,520px) auto no-repeat url("/press-stamp.svg");
+    animation:ink-stamp .94s both;
+  }
+  html[data-direction="print"]::view-transition-old(root),
+  html[data-direction="print"]::view-transition-new(root){
+    mix-blend-mode:normal;
+    animation:ink-wipe .94s cubic-bezier(.72,0,.2,1) both;
+  }
+  html[data-direction="print"]::view-transition-new(root){animation-name:ink-reveal}
+  @keyframes ink-stamp{
+    0%,19%{background-size:min(82vw,656px) auto}
+    37%{background-size:min(63vw,504px) auto}
+    44%,100%{background-size:min(65vw,520px) auto}
+  }
+  @keyframes ink-wipe{
+    from{clip-path:polygon(-10% 0,100% 0,100% 100%,0 100%)}
+    41%,to{clip-path:polygon(100% 0,110% 0,110% 100%,110% 100%)}
+  }
+  @keyframes ink-reveal{
+    0%,48%{clip-path:polygon(0 0,-10% 0,0 100%,0 100%);transform:scale(1.04)}
+    to{clip-path:polygon(0 0,100% 0,110% 100%,0 100%);transform:scale(1)}
+  }
+  .review-headline svg,.follow-headline svg{animation:draw-ink .46s .32s both}
+  html[data-direction="print"] .review-headline svg{animation-delay:.78s}
+  .review .sheet mark,.follow-quote mark{animation:mark-paper .48s ease-out both;background-repeat:no-repeat;transition:opacity .18s}
+  html[data-direction="print"] .review .sheet mark{animation-delay:.74s}
+  .verdict-row,.review .item details[open] > :not(summary){animation:lift-ink .28s ease-out both}
+  .verdict-row:nth-child(2){animation-delay:.08s}
+  .verdict-row:nth-child(3){animation-delay:.16s}
+  @keyframes draw-ink{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+  @keyframes mark-paper{from{background-size:0% 100%}to{background-size:100% 100%}}
+  @keyframes lift-ink{from{opacity:0;translate:0 7px}}
+  :is(.review,.follow) :is(.pill-btn,.primary,.reply-copy-key,.link-btn,summary,button svg){
+    transition:translate .2s,box-shadow .2s,color .2s;
+  }
+  @media(hover:hover){
+    :is(.review,.follow) :is(.pill-btn,.primary,.reply-copy-key):enabled:hover{translate:0 -2px;box-shadow:0 3px #eb3915}
+    :is(.review,.follow) :is(.link-btn,summary):hover{color:#a4250b}
+    :is(.review,.follow) button:enabled:hover svg{translate:0 -2px}
+    :is(.sheet,.follow-quote):has(mark:hover) mark:not(:hover){opacity:.62}
+  }
+  :is(.review,.follow) :is(.pill-btn,.primary,.reply-copy-key):enabled:active{translate:0 1px;box-shadow:none}
+}
+
+.typewriter-hardware > img {display:block;width:100%;height:100%}
+.typewriter-hardware {aspect-ratio:4/3}
+@media (prefers-reduced-motion:no-preference) {
+  .review-left,.follow-left {animation:desk-settle .6s cubic-bezier(.18,.8,.23,1) both}
+  .review-actions button,.question-controls button,.follow-left button,.reply-edit-btn,.review-caption button,.follow-caption button {
+    transition:color .18s,translate .2s,box-shadow .2s;
+  }
+  @media(hover:hover) {
+    :is(.review-actions,.question-controls,.review-caption,.follow-caption,.follow-left) button:enabled:not(.primary):hover,
+    .reply-edit-btn:enabled:hover {color:#a52809;translate:0 -2px}
+    .clipboard-board,.typewriter-scene {transition:translate .38s ease-out}
+    .clipboard-board:hover,.typewriter-scene:hover {translate:0 -3px}
+  }
+  @keyframes desk-settle {from{translate:0 12px}to{translate:0 0}}
+}
+
+.action-label .sr-only {
+  position:absolute;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  clip-path:inset(50%);
+}
+.follow-quote mark[data-active=true],.review .sheet mark.on {
+  box-shadow:0 3px var(--red);
+  color:#130d08;
+}
+@media (prefers-reduced-motion:no-preference) {
+  html[data-direction=fly] .press-nav {view-transition-name:none}
+  html[data-direction=fly] .clipboard-paper {view-transition-name:brief-sheet}
+  html[data-direction=fly]::view-transition-group(brief-sheet) {
+    z-index:5;
+    animation-duration:1.12s;
+  }
+  html[data-direction=fly]::view-transition-old(brief-sheet) {
+    background:var(--grain),linear-gradient(115deg,#fffaee,#eee0c4);
+    outline:14px solid #f7ebd5;
+    box-shadow:0 22px 44px 16px #27150b55;
+    animation:fly-sheet 1.12s both;
+    mix-blend-mode:normal;
+  }
+  html[data-direction=fly]::view-transition-old(root) {animation:desk-retreat 1.12s both}
+  html[data-direction=fly]::view-transition-new(root) {animation:desk-reveal 1.12s both}
+  @keyframes fly-sheet {
+    0% {transform:translateY(0);opacity:1;animation-timing-function:cubic-bezier(.2,.7,.4,1)}
+    22% {transform:perspective(950px) translateY(-6%) rotateX(-10deg) rotateZ(3deg) scale(1.11);animation-timing-function:cubic-bezier(.6,.02,.64,.56)}
+    59% {transform:translate(var(--paper-x),var(--paper-y)) rotate(-5deg) scale(var(--paper-zoom));opacity:1;animation-timing-function:cubic-bezier(.45,0,.15,1)}
+    86% {opacity:1}
+    97%,100% {transform:translate(-130vw,-25vh) rotate(-17deg) scale(var(--paper-zoom));opacity:0}
+  }
+  @keyframes desk-retreat {
+    0% {opacity:1}
+    57% {filter:brightness(.72);opacity:1}
+    60%,100% {opacity:0}
+  }
+  @keyframes desk-reveal {
+    0%,54% {opacity:0;transform:scale(1.035)}
+    61% {opacity:1}
+    100% {opacity:1;transform:none}
+  }
+  .review-left,.follow-left {animation:none}
+  .review-left > .eyebrow,.follow-eyebrow,
+  .review-headline,.follow-headline,.questions-block,.saved-brief-bar,.follow-message-box {
+    animation:desk-settle .68s var(--ease-spring) backwards;
+  }
+  .review-headline,.follow-headline {animation-delay:.09s}
+  .questions-block,.saved-brief-bar,.follow-message-box {animation-delay:.18s}
+  .question-preview p,.verdict-row details[open] p,.editor-paper,.reply-tones {animation:settle-up .36s var(--ease-spring) backwards}
+  .clipboard-board,.typewriter-scene {animation:machine-settle .78s var(--ease-spring) backwards}
+  @keyframes machine-settle {from{transform:translateY(26px) rotate(1deg) scale(.98)}}
+  .review .include-now input:checked,.review .item button[aria-pressed=true] {animation:decision-press .34s var(--ease-spring)}
+  @keyframes decision-press {30%{scale:.91}65%{scale:1.03}}
+  .review .sheet mark,.follow-quote mark {transition:box-shadow .24s,opacity .24s}
+  .follow-quote:has([data-active=true]) mark[data-active=false]{opacity:.58}
+  .reply-tools button:disabled:first-child svg {animation:turn-key 1s linear infinite}
+  @keyframes turn-key {to{rotate:-360deg}}
+  @media(hover:hover) {
+    button:enabled:hover .action-label .wave-char {
+      animation:letter-pop .42s var(--ease-spring) both;
+      animation-delay:calc(var(--i) * 18ms);
+    }
+    .editor-actions .pill-btn:first-child:hover svg {translate:4px 0}
+    :is(.review-left,.follow-left):hover :is(.eyebrow-icon,.follow-eyebrow svg){rotate:60deg}
+    .eyebrow-icon,.follow-eyebrow svg {transition:rotate .55s var(--ease-spring)}
+    .review-caption button:hover svg,.follow-caption button:first-child:hover svg {translate:-4px 0}
+    .verdict-row:hover,.verdict-row:focus-within {background:#ffe3c966}
+    .reply-tones button {transition:color .18s,border-color .24s}
+  }
+}

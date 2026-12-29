@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 176" fill="#fff2d9">
+  <g transform="rotate(-5 260 88)">
+    <path d="M15 35H505M15 139H505" stroke="#fff2d9" stroke-width="2"/>
+    <path d="M29 50h40l14 14v15L73 87l13 12v13l-16 12H29Z"/>
+    <path fill="#ec390c" d="M29 87h44l-44 28Z"/>
+    <text x="104" y="116" font-family="Times New Roman,serif" font-weight="bold" font-style="italic" letter-spacing="-4" font-size="84">BriefReady</text>
+  </g>
+</svg>

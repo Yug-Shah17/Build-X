@@ -1,32 +1,86 @@
-# BriefReady (`Build-X`)
+<div align="center">
 
-> Never invent facts upfront. Never absorb free extras later.
+# BriefReady
 
-Turn messy client messages into quote-verified scope — blocking unquoted commitments upfront and checking follow-up asks later, with **zero database and zero login**.
+**Turn a client message into a project brief you can defend, line by line.**
 
-Built by **Team KryptoKarma** for *We Code Coders HackTheFuture*.
+[Try BriefReady](https://briefready-buildx.vercel.app/) · [Walk through an example](#the-word-that-changes-the-quote) · [Explore the API](breif_backend/src/routes/apiRoutes.js)
 
-## How It Works
+</div>
 
-1. **Stage 1 — Initial Brief (Evidence-Locked Scope Review)**
-   - Runs a 6-category ambiguity scanner in TypeScript before the LLM call.
-   - Verifies exact verbatim quotes in code after the LLM call (unquoted `Confirmed` items downgrade to `Missing`; unquoted flags are dropped).
-   - Actions: `Include` · `Phase 2` · `Exclude` · `Ask Client`.
-   - Outputs a plain-text **Copy Summary** and a compact `#s=` share link (`lz-string` deflate + base64url, ≤ 1,800 chars).
+[![BriefReady’s red printer holding a client message with ASAP, modern and maybe a blog highlighted](docs/screens/printer.png)](https://briefready-buildx.vercel.app/)
 
-2. **Stage 2 — Follow-Up Scope Check**
-   - Paste your saved snapshot and any later client message.
-   - Splits the message into single asks and checks each against the agreed scope (`Already Confirmed`, `Saved for Phase 2`, `New Ask`, `Needs Review`).
-   - Drafts a polite 2-sentence reply.
+## The word that changes the quote
 
-## Tech Stack
+> We need a new website ASAP. Make it modern. **Maybe** a blog, too.
 
-- **Framework:** Next.js (App Router) + TypeScript
-- **Styling:** Tailwind CSS
-- **Validation:** Zod
-- **Share Links:** `lz-string` (URL fragment `#s=`, no DB)
-- **LLM:** Gemini 2.5 Flash (`/api/analyze`, `/api/diff-scope`)
-- **Hosting:** Vercel (stateless serverless)
+If you quote for the blog, the client might wonder why the price is so high. Leave it out and they might expect it on launch day. BriefReady keeps that decision visible until you’ve had the conversation.
+
+| Client’s words | What you know | What to do next |
+|---|---|---|
+| “a new website” | They asked for a website. | Decide whether to include it in your proposal. |
+| “ASAP” | Timing matters. | Ask for a launch date. |
+| “modern” | They have a style in mind. | Ask for two sites they like. |
+| “Maybe a blog” | The blog is still a possibility. | Ask if it belongs in the first release. |
+| *No budget mentioned* | There’s no figure to quote against. | Ask what range to work within. |
+
+## Try it in a minute
+
+1. **Print the draft.** [Open the app](https://briefready-buildx.vercel.app/) and select **Generate project brief** on the example, or paste a message of your own.
+2. **Review the clipboard.** Include the website and leave the blog for a later phase. Check the original wording behind each suggestion. Copy the questions to send to your client.
+3. **Compare a follow-up.** Paste the message below. Look for the difference between bringing back the blog and adding a payment system. Edit the suggested reply before copying it.
+
+> Can we have the blog at launch after all? Also, could customers pay online? Same deadline if possible.
+
+| Review the original request | Respond to a change |
+|:---:|:---:|
+| [![Clipboard with project decisions alongside highlighted source text](docs/screens/clipboard.png)](docs/screens/clipboard.png) | [![Typewriter next to the follow-up message field](docs/screens/typewriter.png)](docs/screens/typewriter.png) |
+
+## Why a printer, a clipboard and a typewriter?
+
+Each object marks a different decision. The printer turns a conversation into a draft. The clipboard is where you decide what you’ll deliver. The typewriter gives you the last word before anything goes back to the client.
+
+## Under the hood
+
+The live app uses Next.js, TypeScript, Express and Gemini. The backend checks quoted evidence against the original message. A follow-up is compared with the reviewed brief, so your decisions matter. If a generated reply fails validation, the app can fall back to a rules-based draft.
+
+**You stay in control.** No sign-in is required. Copying a reply never sends it. Treat shared brief links as private and remove sensitive client details before testing.
+
+### Run locally
+
+Use Node.js 24 and npm. From the repository root, start the [Express API](breif_backend/) in one terminal.
+
+```sh
+cd breif_backend
+npm ci
+cp .env.example .env
+# Set GEMINI_API_KEY in .env before starting the API.
+npm start
+```
+
+In a second terminal, start the [Next.js frontend](frontend/).
+
+```sh
+cd frontend
+npm ci
+cp .env.example .env.local
+npm run dev
+```
+
+Open [localhost:3000](http://localhost:3000). The example configuration points the Next.js routes to [localhost:5001](http://localhost:5001/health). Keep the Gemini key on the backend. For separate deployments, set `BRIEFREADY_API_URL` to the deployed API origin in the frontend environment.
+
+### Checks
+
+Run `npm test` inside each directory. In `frontend`, also run `npm run typecheck` and `npm run build`. The [frontend tests](frontend/tests) cover brief editing, questions, shared links and follow-up comparisons. The [backend tests](breif_backend/test) cover request validation, evidence and provider failures.
+
+### API
+
+| Endpoint | Purpose |
+|---|---|
+| `POST /api/analyze` | Extract scope and questions from the client’s message. |
+| `POST /api/diff-scope` | Compare a follow-up against the reviewed scope. |
+
+[Request schemas](breif_backend/src/validation/schemas.js) · [Quote validation](breif_backend/src/validation/quoteValidation.js) · [Test cases](breif_backend/test)
 
 ## Team KryptoKarma
 

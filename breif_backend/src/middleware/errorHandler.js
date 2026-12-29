@@ -24,13 +24,8 @@ function errorHandler(error, req, res, next) {
   }
 
   const status = Number.isInteger(error.status) ? error.status : 500;
-  if (error.code === "CORS_ORIGIN_DENIED") {
-    return res.status(403).json({
-      error: { code: "CORS_ORIGIN_DENIED", message: "This origin is not allowed." },
-    });
-  }
-  const code = status === 404 ? "NOT_FOUND" : "INTERNAL_ERROR";
-  const message = status === 404 ? "Route not found." : "An unexpected server error occurred.";
+  const code = error.code || "INTERNAL_ERROR";
+  const message = status === 404 ? error.message : "An unexpected server error occurred.";
   return res.status(status).json({ error: { code, message } });
 }
 

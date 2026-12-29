@@ -2,6 +2,8 @@ const { analyzeMessage } = require("../services/analysisService");
 const { analyzeRequestSchema } = require("../validation/schemas");
 const AppError = require("../errors/AppError");
 
+const pending = new Map();
+
 async function analyze(req, res) {
   const parsed = analyzeRequestSchema.safeParse(req.body);
   if (!parsed.success) {
@@ -12,8 +14,14 @@ async function analyze(req, res) {
     );
   }
 
-  const data = await analyzeMessage(parsed.data.message);
-  res.json({ data });
+  const key = JSON.stringify([req.ip, parsed.data.message]);
+  if (!pending.has(key)) {
+    pending.set(
+      key,
+      analyzeMessage(parsed.data.message).finally(() => pending.delete(key)),
+    );
+  }
+  res.json({ data: await pending.get(key) });
 }
 
 module.exports = { analyze };

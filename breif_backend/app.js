@@ -8,21 +8,25 @@ const allowedOrigins = (process.env.CLIENT_ORIGIN || "http://localhost:3000")
   .split(",")
   .map((origin) => origin.trim())
   .filter(Boolean);
-app.use(cors({
-  origin(origin, callback) {
-    if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
-    return callback(Object.assign(new Error("Origin is not allowed."), { status: 403, code: "CORS_ORIGIN_DENIED" }));
-  },
-}));
-app.use((req, res, next) => {
-  if (req.method === "POST" && req.path.startsWith("/api/") && !req.is("application/json")) {
-    return res.status(415).json({
-      error: { code: "UNSUPPORTED_MEDIA_TYPE", message: "Content-Type must be application/json." },
-    });
-  }
+app.use(cors({ origin: allowedOrigins }));
+app.use("/api", (req, res, next) => {
+  if (req.method === "POST" && !req.is("application/json"))
+    return res
+      .status(415)
+      .json({
+        error: {
+          code: "UNSUPPORTED_MEDIA_TYPE",
+          message: "Send application/json.",
+        },
+      });
   next();
 });
-app.use(express.json({ limit: "256kb", type: "application/json" }));
+app.use(express.json({ limit: "192kb" }));
+const aiBudget = require("./src/middleware/budget")();
+app.use("/api/analyze", aiBudget);
+app.use("/api/diff-scope", (req, res, next) =>
+  req.get("X-BriefReady-Reply") === "draft" ? aiBudget(req, res, next) : next(),
+);
 
 app.get("/health", (req, res) => {
   res.json({ status: "ok" });
