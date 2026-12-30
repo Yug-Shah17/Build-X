@@ -116,11 +116,11 @@ The first two commands score the development and fresh synthetic examples separa
 
 ## Team KryptoKarma
 
-| Member | Role | GitHub |
+| Member | Round 2 contributions | GitHub |
 | :--- | :--- | :--- |
-| Yug Shah | Product / Research | [@Yug-Shah17](https://github.com/Yug-Shah17) |
-| Soham Thosar | Team Leader · Full-Stack | [@sohamthosar](https://github.com/sohamthosar) |
-| Vivek Chauhan | AI / ML | [@vivekdj417-sys](https://github.com/vivekdj417-sys) |
+| Yug Shah | Designed and built the frontend, from the printer and highlighted client message to the editable brief, scope decisions, sharing and follow-up comparison. Connected the interface to the backend. | [@Yug-Shah17](https://github.com/Yug-Shah17) |
+| Vivek Chauhan | Built the Express backend, integrated Gemini and implemented source checks and follow-up comparisons. | [@vivekdj417-sys](https://github.com/vivekdj417-sys) |
+| Soham Thosar | Led the team and coordinated research, testing and submission materials. | [@sohamthosar](https://github.com/sohamthosar) |
 
 ## Collaboration
 
