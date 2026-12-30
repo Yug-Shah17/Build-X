@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { annotations, inkLabel, messageHighlights } from "@/lib/annotations";
 import type { Action, Item, Status } from "@/lib/core";
 
 export const LABEL: Record<Status, string> = {
@@ -68,46 +69,17 @@ export function Evidence({
   items: Item[];
   active?: string;
 }) {
-  const owner: (Item | undefined)[] = Array(text.length);
-  [...items]
-    .sort((a, b) => Number(a.id === active) - Number(b.id === active))
-    .forEach((i) => {
-      if (!i.quote) return;
-      const pattern = i.quote
-        .trim()
-        .split(/\s+/)
-        .map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
-        .join("\\s+");
-      const m = new RegExp(pattern).exec(text);
-      if (m) owner.fill(i, m.index, m.index + m[0].length);
-    });
-  const parts: React.ReactNode[] = [];
-  for (let a = 0, b = 1; a < text.length; a = b++) {
-    while (b < text.length && owner[b] === owner[a]) b++;
-    const o = owner[a],
-      t = text.slice(a, b);
-    const markStyle = /\basap\b/i.test(t)
-      ? "wave"
-      : /\b(maybe|if|possibly|later)\b/i.test(t)
-        ? "maybe"
-        : o?.status === "unclear"
-          ? "flag"
-          : "";
-    parts.push(
-      o ? (
-        <mark
-          key={a}
-          style={colour(o.status)}
-          className={`${markStyle}${o.id === active ? " on" : ""} st-${/^maybe/i.test(t) ? "optional" : o.status}`}
-        >
-          {t}
+  const parts = messageHighlights(text, annotations(text), items, active);
+  return (
+    <div className="sheet">
+      {parts.map(p => p.color ? (
+        <mark key={p.start} data-ink={p.color} title={inkLabel[p.color]}
+          className={[p.active && "on", /\basap\b/i.test(p.text) && "wave"].filter(Boolean).join(" ")}>
+          {p.text}
         </mark>
-      ) : (
-        t
-      ),
-    );
-  }
-  return <div className="sheet">{parts}</div>;
+      ) : p.text)}
+    </div>
+  );
 }
 
 export function Requirement({

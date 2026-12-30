@@ -776,12 +776,6 @@ dialog li {
   text-underline-offset: 4px;
   border: 0;
 }
-.workspace .sheet mark.maybe {
-  background: #ffa386;
-}
-.workspace .sheet mark.flag {
-  background: #f9da76;
-}
 .workspace .sheet mark.on {
   box-shadow: 0 0 0 2px #462f1b;
 }

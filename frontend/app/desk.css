@@ -13,8 +13,8 @@
 .link-btn,.reply-edit-btn,.saved-brief-bar button,.review-actions button{font-size:clamp(13px,1.13vw,19px);text-decoration:underline;text-underline-offset:3px;min-height:28px}
 .review .sheet,.follow-quote{font:600 clamp(23px,2.45vw,42px)/1.17 'Times New Roman',serif;letter-spacing:-.04em;white-space:pre-wrap;max-height:30svh;overflow:auto;padding:4px 2px 14px}
 .review .sheet mark,.follow-quote mark{background:linear-gradient(177deg,transparent 5%,var(--paint,#ffdc69) 14% 88%,transparent 94%);border:none;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.st-confirmed,.verdict-confirmed{--paint:#adcfff}
-.st-missing,.verdict-new,.review mark.st-optional{--paint:#ffae9b}
+.verdict-confirmed{--paint:#adcfff}
+.verdict-new{--paint:#ffae9b}
 .review .sheet mark.on{box-shadow:0 2px var(--red)}
 .questions-block{margin-top:12px}
 .question-preview ul{font:clamp(20px,2vw,34px)/1.27 'Times New Roman',serif;letter-spacing:-.025em;max-height:21svh;overflow:auto;margin:8px 0 12px}

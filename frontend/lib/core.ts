@@ -17,7 +17,7 @@ export type Draft = z.infer<typeof Draft>;
 
 const CATEGORIES: [string, RegExp][] = [
   ["Subjective word", /\b(modern|clean|fancy|simple|nice|fast|beautiful|professional|premium|intuitive|user[- ]friendly|cool|sleek)\b/i],
-  ["Weak or conditional", /\b(maybe|might|could|possibly|perhaps|depends|if possible|should|would be nice)\b/i],
+  ["Weak or conditional", /\b(maybe|might|could|possibly|perhaps|optional(?:ly)?|depends|if possible|should|would be nice)\b/i],
   ["Fuzzy quantity or timing", /\b(asap|soon|some|few|several|many|lots|a couple|quickly)\b/i],
   ["Missing owner", /\b(someone|somebody|will be provided|to be (done|added|written|decided)|needs? to be)\b/i],
   ["Weak verb", /\b(support|handle|improve|optimi[sz]e|manage|help with|look into|sort out)\b/i],
@@ -65,6 +65,13 @@ export function missingDecisions(t: string): Draft["missing"] {
   ];
   return m.filter(([x]) => x).map(([, title]) => ({ title, kind: "Decision", why: "The message does not settle this." }));
 }
+export function requestParts(sentence: string) {
+  return sentence
+    .replace(/^(?:hi|hello|hey)[,!]?\s+/i, "")
+    .split(/(?:,|\band\b|\bbut\b)\s+(?=(?:maybe|perhaps|possibly|please|add|include|create|no |do not|don['’]t|skip|exclude)\b)/i)
+    .map(part => part.replace(/,\s+something\b.*$/i, "").trim());
+}
+
 /** No-AI fallback: flags ambiguity and request sentences, confirms nothing. */
 export function fallback(t: string): Item[] {
   const candidates: Draft["unclear"] = [];
@@ -72,8 +79,7 @@ export function fallback(t: string): Item[] {
   const seen = new Map<string, Draft["unclear"][number]>();
   const conflicts = new Set<string>();
   for (const sentence of clauses(t)) {
-    for (const part of sentence.split(/(?:,|\band\b|\bbut\b)\s+(?=(?:maybe|perhaps|possibly|please|add|include|create|no |do not|don['’]t|skip|exclude)\b)/i)) {
-      const quote = part.trim();
+    for (const quote of requestParts(sentence)) {
       const request = quote.match(/^(?:(?:also|we|i|please|can you|could you|would you|the client|we'd like)\s+)*(?:(do not|don['’]t|never|no|skip|exclude|without)\s+)?(?:(maybe|possibly|perhaps|optional)\s+)?(?:(need|want|build|create|add|design|include|write|edit|develop|prepare|produce|redo|redesign|make|set up)\s+)?(?:an?\s+)?(.+?)\s*[.!?]*$/i);
       if (!request || !(request[1] || request[2] || request[3])) continue;
       if (/^(?:no (?:more|less|later) than|make it\b|keep it\b)/i.test(quote)) continue;
@@ -102,7 +108,7 @@ export function fallback(t: string): Item[] {
     !candidates.some(c => f.quote.includes(c.quote) && f.terms.some(term => c.quote.includes(term))));
   const items = verify(t, { confirmed: [], missing: missingDecisions(t).map(i => ({ ...i, kind: "Keyword decision" })), unclear: [
     ...candidates,
-    ...flags.map(f => ({ title: f.terms.join(", "), quote: f.quote, kind: f.kind, why: "Ask the client to define this." })),
+    ...flags.map(f => ({ title: f.terms.join(", "), quote: f.terms.length === 1 ? f.terms[0] : f.quote, kind: f.kind, why: "Ask the client to define this." })),
   ] });
   return items.map(i => i.kind === "question" ? { ...i, action: "ask" } :
     i.kind === "deliverable" && exclusions.has(i.quote) ? { ...i, action: "exclude" } : i);
