@@ -93,6 +93,8 @@ The 25 synthetic development messages produced 11 exact ordered matches. The com
 
 ### Checks
 
+All 247 automated tests passed locally (157 backend and 90 frontend). In a separate [offline QA review](QA-REPORT.md), one scenario passed fully and four passed partially. The keyword fallback missed some deferred work. The review also covered editing, copying, link restoration and follow-up comparisons in Chromium. It did not test live Gemini responses.
+
 Run `npm test` inside each directory. In `frontend`, also run `npm run typecheck` and `npm run build`. The [frontend tests](frontend/tests) cover brief editing, questions, shared links and follow-up comparisons. The [backend tests](breif_backend/test) cover request validation, evidence and provider failures.
 
 From the repository root, run these additional checks without a live model.
@@ -118,9 +120,9 @@ The first two commands score the development and fresh synthetic examples separa
 
 | Member | Round 2 contributions | GitHub |
 | :--- | :--- | :--- |
+| Soham Thosar | Team leader. Tested the local fallback across five project scenarios, checked desktop and emulated mobile layouts, and documented six findings in the [QA report](QA-REPORT.md). | [@sohamthosar](https://github.com/sohamthosar) |
 | Yug Shah | Designed and built the frontend, from the printer and highlighted client message to the editable brief, scope decisions, sharing and follow-up comparison. Connected the interface to the backend. | [@Yug-Shah17](https://github.com/Yug-Shah17) |
-| Vivek Chauhan | Built the Express backend, integrated Gemini and implemented source checks and follow-up comparisons. | [@vivekdj417-sys](https://github.com/vivekdj417-sys) |
-| Soham Thosar | Led the team and coordinated research, testing and submission materials. | [@sohamthosar](https://github.com/sohamthosar) |
+| Vivek Chauhan | Contributed to the Express backend and Gemini integration. | [@vivekdj417-sys](https://github.com/vivekdj417-sys) |
 
 ## Collaboration
 
