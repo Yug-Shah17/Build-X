@@ -66,3 +66,10 @@ test("invalid snapshots return null", () => {
   json.v = 2;
   assert.equal(decode(LZ.compressToEncodedURIComponent(JSON.stringify(json))), null);
 });
+
+test("a shared decision cannot survive with evidence absent from the original", () => {
+  const items = sampleResolved();
+  items[0].action = "include";
+  items[0].quote = "This was never requested";
+  assert.equal(decode(encode({original:sample,items})), null);
+});

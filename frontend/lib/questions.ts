@@ -1,8 +1,12 @@
 import type { Item } from "./core";
 
+function topicName(item: Item) {
+  return item.title.replace(/^(?:conditional|needs review|excluded):\s*/i, "").trim();
+}
+
 function coveredBy(item: Item, question: Item) {
   if (item.action === "ask" && question.action !== "ask") return false;
-  const topic = item.title.toLowerCase().replace(/^conditional:\s*/, "").trim();
+  const topic = topicName(item).toLowerCase();
   const words = question.title.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
   if (/^(exact |target )?(delivery|launch|go.live) date$/.test(topic)) {
     return /\bdate\b/i.test(question.title) && /\b(deliver|delivery|launch|go live)\b/i.test(question.title);
@@ -11,8 +15,24 @@ function coveredBy(item: Item, question: Item) {
 }
 
 const isQuestion = (i: Item) => i.kind === "question" || i.title.trim().endsWith("?");
-const line = (i: Item) =>
-  isQuestion(i) ? i.title.trim() : `Could you clarify "${i.title.trim()}"?`;
+function line(i: Item) {
+  if (isQuestion(i)) return i.title.trim();
+  const topic = topicName(i);
+  if (i.kind === "Keyword decision") {
+    if (topic === "Budget") return "What budget should we work within?";
+    if (topic === "Exact delivery date") return "What date do you need the finished work?";
+    if (topic === "Booking tool or platform") return "Which booking platform should we use?";
+    if (topic === "Hosting responsibility") return "Who will arrange hosting?";
+  }
+  if (i.kind === "Subjective word")
+    return "Could you share an example of what you mean by “" + topic + "”?";
+  if (i.kind === "Fuzzy quantity or timing" && /asap|soon|quickly/i.test(topic))
+    return "What date do you need the finished work?";
+  if (i.kind === "Open-ended") return "Which other items should we include?";
+  if (i.kind === "deliverable" && i.status === "unclear")
+    return "Should we include “" + topic + "” in this release?";
+  return 'Could you clarify "' + topic + '"?';
+}
 
 /** Undecided items only: pending questions and unflagged unclear/missing work. */
 export function openQuestions(items: Item[]): string[] {

@@ -1,6 +1,6 @@
 "use client";
 import { flushSync } from "react-dom";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import {
   MessageSquareText, Undo2, PencilLine, FileText,
   Copy,
@@ -9,6 +9,7 @@ import {
   X,
   RotateCcw,
 } from "lucide-react";
+import { requestDraft } from "@/lib/requestDraft";
 import { clientMessage, openQuestions } from "@/lib/questions";
 import "./desk.css";
 import RedPress from "@/components/RedPress";
@@ -117,30 +118,28 @@ export default function Page() {
     };
     move(apply,false,stage===1 && !reviewing);
   };
+  const restoreHash = useEffectEvent(() => {
+    if (!location.hash.startsWith("#s=")) return;
+    const saved = decode(location.hash);
+    if (!saved) {
+      setProblem("This share link is damaged. Paste a message to start a new brief.");
+      return;
+    }
+    if ((edited !== null || decisionsChanged) && !window.confirm("Replace your current draft?")) return;
+    request.current++;
+    setBusy(false);
+    show(saved, "Restored from a share link. Anyone with a link can read and alter it.");
+  });
   useEffect(() => {
-    const read = () => {
-      if (!location.hash.startsWith("#s=")) return;
-      request.current++;
-      setBusy(false);
-      const s = decode(location.hash);
-      if (s)
-        show(
-          s,
-          "Restored from a share link. Anyone with a link can read and alter it.",
-        );
-      else
-        setProblem(
-          "This share link is damaged. Paste a message to start a new brief.",
-        );
-    };
+    const read = () => restoreHash();
     read();
     addEventListener("hashchange", read);
     return () => removeEventListener("hashchange", read);
   }, []);
-  const copy = async (t: string) => {
+  const copy = async (t: string, success = "Copied") => {
     try {
       await navigator.clipboard.writeText(t);
-      setToast("Copied");
+      setToast(success);
       return true;
     } catch {
       if (t === brief) {
@@ -184,24 +183,11 @@ export default function Page() {
     }
     const original = input;
     try {
-      const res = await fetch("/api/analyze", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: original }),
-      });
-      const data = await res.json();
+      const draft = await requestDraft(original);
       await feed;
       if (id !== request.current) return;
-      if (!res.ok) return setProblem(data.error);
-      if (data.source === "express" && !data.items.length)
-        return setProblem(data.notice);
-      show(
-        { original, items: data.items },
-        data.notice ??
-          (data.source === "gemini"
-            ? "Analyzed by Gemini. Quotes checked in code."
-            : "Offline keyword check. Review these flags manually. No requests were confirmed."),
-      );
+      if ("error" in draft) return setProblem(draft.error);
+      show({ original, items: draft.items }, draft.notice);
     } catch {
       if (id === request.current)
         setProblem("Network failed. Your message is available to retry.");
@@ -232,7 +218,7 @@ export default function Page() {
         "This draft cannot fit in a share link. Copy the brief instead.",
       );
     setLink(url);
-    copy(url);
+    copy(url, edited === null ? "Link copied" : "Link copied with decisions only. Copy the summary to keep manual edits.");
   };
   const brief = edited ?? (snap ? briefText(snap.items) : "");
 
@@ -321,7 +307,7 @@ export default function Page() {
         <ol>
           <li>
             Paste the client’s message or edit the example. Remove private
-            details before sending it to Gemini.
+            details first. AI review may send your message to Gemini or Adaption, or both if a service is busy.
           </li>
           <li>
             Generate a draft. Review each request alongside its original

@@ -1,0 +1,18 @@
+[
+  ["studio portraits", "outdoor shoot", "Please keep the studio portraits.", ["included"]],
+  ["studio portraits", "outdoor shoot", "Can we bring back the outdoor shoot?", ["reactivated"]],
+  ["studio portraits", "outdoor shoot", "Skip the studio portraits for now.", ["proposed_removal"]],
+  ["studio portraits", "outdoor shoot", "Could you add a printed album too?", ["new"]],
+  ["two newsletters", "welcome sequence", "Still just the two newsletters as planned.", ["included"]],
+  ["two newsletters", "welcome sequence", "Make that four newsletters instead.", ["proposed_change"]],
+  ["two newsletters", "welcome sequence", "Maybe the welcome sequence if there’s money left.", ["needs_review"]],
+  ["two newsletters", "welcome sequence", "Same budget and delivery date?", ["needs_review"]],
+  ["stock dashboard", "CSV export", "The stock dashboard stays as agreed.", ["included"]],
+  ["stock dashboard", "CSV export", "CSV export can wait.", ["needs_review"]],
+  ["stock dashboard", "CSV export", "Please add barcode scanning and a refund log.", ["new","new"]],
+  ["stock dashboard", "CSV export", "Can we move the stock dashboard to Tuesday?", ["proposed_change"]],
+  ["cafe signage", "loyalty cards", "Leave the cafe signage as it is.", ["included"]],
+  ["cafe signage", "loyalty cards", "Keep the cafe signage only if the price stays flat.", ["needs_review"]],
+  ["cafe signage", "loyalty cards", "Can we pay half after launch?", ["needs_review"]],
+  ["cafe signage", "loyalty cards", "Actually include the loyalty cards and add window stickers.", ["reactivated","new"]]
+]

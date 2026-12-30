@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { cleanFollowUp, reply, type Ask, type Item, type Snapshot } from "./core";
+import { cleanFollowUp, hasQuote, reply, type Ask, type Item, type Snapshot } from "./core";
 
 const requirement = z.object({
   id: z.string(),
@@ -11,6 +11,7 @@ const requirement = z.object({
   end: z.number().int().positive(),
 });
 const draft = z.object({
+  provider: z.enum(["adaption", "gemini"]).optional(),
   version: z.literal(1),
   state: z.enum(["ready", "partial", "no_request"]),
   requirements: z.array(requirement),
@@ -60,13 +61,15 @@ export function projectDraft(value: unknown, message: string) {
     if (
       r.end > message.length ||
       !r.quote.trim() ||
+      !r.text.trim() ||
+      !r.quote.toLowerCase().includes(r.text.trim().toLowerCase()) ||
       message.slice(r.start, r.end) !== r.quote
     )
       throw Error("Invalid evidence");
-    const explicit = r.status === "explicit";
+    const explicit = r.status === "explicit" && hasQuote(message, r.quote, 8);
     return {
       id: r.id,
-      title: explicit ? r.text : r.status.replace("_", " ") + ": " + r.text,
+      title: r.status === "explicit" ? r.text : r.status.replace("_", " ") + ": " + r.text,
       quote: r.quote,
       kind: r.kind,
       status: explicit ? "confirmed" : "unclear",
@@ -97,7 +100,9 @@ export function projectDraft(value: unknown, message: string) {
         ? "No actionable request found. Add more detail."
         : data.state === "partial"
           ? "Partial draft. Some evidence could not be verified."
-          : "Draft ready. Review requests before including them.",
+          : data.provider === "adaption"
+            ? "Draft ready via Adaption. Review requests before including them."
+            : "Draft ready. Review requests before including them.",
   };
 }
 export async function forward(base: string, message: string, snap?: Snapshot, tone = "professional", variant = false) {
@@ -151,6 +156,7 @@ export async function forward(base: string, message: string, snap?: Snapshot, to
     const body = await res.json();
     if (!snap) return Response.json(projectDraft(body.data, message));
     const asks: Ask[] = [];
+    let verifiedMatches = true;
     for (const c of comparison.parse(body.data).changes) {
       if (!message.includes(c.newQuote)) continue;
       const row =
@@ -163,6 +169,8 @@ export async function forward(base: string, message: string, snap?: Snapshot, to
           !row.quote.trim() ||
           c.oldQuote !== row.quote ||
           !snap.original.includes(row.quote));
+      if (badMatch || (c.verdict === "included" && row?.action !== "include") ||
+          (c.verdict === "reactivated" && row?.action !== "phase2")) verifiedMatches = false;
       asks.push({
         phrase: c.newQuote,
         match: badMatch ? null : (row?.title ?? null),
@@ -181,13 +189,14 @@ export async function forward(base: string, message: string, snap?: Snapshot, to
     if (!asks.length) throw Error("Bad comparison");
     const questions = z.array(z.string().min(1).max(190)).min(1).max(2).safeParse(body.data.questions);
     const verified = cleanFollowUp(asks);
-    const fullReply = verified.length && asks.length === body.data.changes.length &&
+    const grounded = verifiedMatches && verified.length > 0 && asks.length === body.data.changes.length;
+    const fullReply = grounded &&
       typeof body.data.reply === "string" && body.data.reply.length <= 391 ? body.data.reply : null;
-    const generated = questions.success && verified.length ? questions.data : undefined;
+    const generated = questions.success && grounded ? questions.data : undefined;
     return Response.json({
       asks: verified,
-      reply: fullReply || reply(verified, generated),
-      source: fullReply || generated ? "gemini" : "rules",
+      reply: fullReply || reply(verified, generated, tone, variant),
+      source: fullReply || generated ? (body.data.provider === "adaption" ? "adaption" : "gemini") : "rules",
     });
   } catch {
     return Response.json(

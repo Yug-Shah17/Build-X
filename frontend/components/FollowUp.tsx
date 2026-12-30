@@ -2,7 +2,7 @@
 import ActionLabel from "./ActionLabel";
 import { useState, useEffect, useRef } from "react";
 import { Asterisk, CheckCircle2, Clock, PlusCircle, AlertTriangle, ArrowLeft, ArrowUpRight, FolderOpen, PencilLine } from "lucide-react";
-import { DEMO_FOLLOWUP, MAX_INPUT, MAX_LINK, Ask, Snapshot, Verdict, compare, decode, encode } from "@/lib/core";
+import { DEMO_FOLLOWUP, MAX_INPUT, MAX_LINK, Ask, Snapshot, Verdict, compare, decode, encode, reply } from "@/lib/core";
 import ReplySheet from "./ReplySheet";
 import "@/app/follow.css";
 
@@ -30,25 +30,6 @@ function Highlighted({text,asks,active}:{text:string;asks:Ask[];active?: string}
     cursor=a.start+a.phrase.length;
   }
   return <p className="follow-quote">{parts}{text.slice(cursor)}</p>
-}
-
-function localDraft(asks: Ask[], tone: string, revision: number) {
-  const pending = asks.filter(ask => ask.verdict !== "confirmed");
-  const focus = pending.find(ask => ask.verdict === "new") ?? pending[0] ?? asks[0];
-  const excerpt = focus?.phrase.replace(/[.!?]+/g, "").trim().slice(0, 110);
-  const topic = excerpt ? "“" + excerpt + "”" : "your message";
-  const opening = tone === "friendly" ? "Thanks for the update!" :
-    tone === "firm" ? "Any change to the current scope needs a separate review." : "Thank you for the update.";
-  if (focus?.verdict === "phase2") {
-    return opening + " Would you like to revisit " + topic + " now or keep it for later?";
-  }
-  if (focus?.verdict === "confirmed") {
-    return opening + " The current brief already covers " + topic + ".";
-  }
-  const question = revision % 2
-    ? "What should we prioritize when reviewing " + topic + "?"
-    : "Could you clarify what you have in mind for " + topic + "?";
-  return opening + " " + question;
 }
 
 export default function FollowUp({
@@ -111,10 +92,10 @@ export default function FollowUp({
         }
       }
       if (id !== request.current) return;
-      const asks = result?.asks ?? data?.asks ?? compare(snap.items, msg);
-      const ai = data?.source === "gemini";
-      setResult({ asks, source: ai ? "gemini" : "rules" });
-      setDraft(ai ? data.reply : localDraft(asks, nextTone, revision));
+      const asks = data?.asks ?? result?.asks ?? compare(snap.items, msg);
+      const ai = data?.source === "gemini" || data?.source === "adaption";
+      setResult({ asks, source: ai ? data.source : "rules" });
+      setDraft(ai ? data.reply : reply(asks, undefined, nextTone, revision % 2 === 1));
       setTone(nextTone);
       setRevision(n => n + 1);
       edited.current = false;
@@ -124,7 +105,7 @@ export default function FollowUp({
       else {
         const asks = compare(snap.items, msg);
         setResult({ asks, source: "rules" });
-        setDraft(localDraft(asks, nextTone, revision));
+        setDraft(reply(asks, undefined, nextTone, revision % 2 === 1));
         setRevision(n => n + 1);
       }
     } finally {

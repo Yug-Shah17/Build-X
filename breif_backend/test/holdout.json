@@ -1,0 +1,177 @@
+[
+  {
+    "domain": "web development",
+    "included": "five-page marketing website",
+    "parked": "client blog",
+    "message": "Honestly the blog can wait like we said, but I realised we never confirmed the contact form should go on every page, not just the contact page. Can you fix that across the site? And we need a WhatsApp chat button somewhere too.",
+    "expected": ["included", "proposed_change", "new"]
+  },
+  {
+    "domain": "web development",
+    "included": "responsive homepage redesign",
+    "parked": "dark mode theme",
+    "message": "Hey, quick one — can you put together a favicon set for us? Never scoped that, so treat it as fresh work.",
+    "expected": ["new"]
+  },
+  {
+    "domain": "web development",
+    "included": "custom 404 error page",
+    "parked": "newsletter signup form",
+    "message": "Actually scrap the custom 404 entirely, the template one is fine. Take it out of the scope and the quote.",
+    "expected": ["proposed_removal"]
+  },
+  {
+    "domain": "web development",
+    "included": "WordPress migration",
+    "parked": "multilingual support",
+    "message": "Migration is still going ahead exactly as discussed, right? Just want to be sure nothing changed on your side.",
+    "expected": ["included"]
+  },
+  {
+    "domain": "web development",
+    "included": "e-commerce checkout flow",
+    "parked": "loyalty points module",
+    "message": "Can we move the coupon field above the payment section in the checkout instead of below it? Also the whole loyalty points thing — is that something we could look at again for phase two?",
+    "expected": ["proposed_change", "needs_review"]
+  },
+  {
+    "domain": "graphic design",
+    "included": "logo refresh with three concepts",
+    "parked": "brand guidelines document",
+    "message": "The three logo concepts are locked in as far as I'm concerned. Bring back the brand guidelines doc though — we found budget for it. Oh and we need a one-page pitch deck template, never discussed that but we need it before the investor meeting.",
+    "expected": ["included", "reactivated", "new"]
+  },
+  {
+    "domain": "graphic design",
+    "included": "social media template pack",
+    "parked": "animated logo sting",
+    "message": "Hey! Just double-checking — still on track for the social media pack as we agreed, nothing moved? Want to make sure my director doesn't assume anything else is coming.",
+    "expected": ["included"]
+  },
+  {
+    "domain": "graphic design",
+    "included": "product packaging design",
+    "parked": "illustrated icon set",
+    "message": "We're dropping the illustrated icons, don't worry about them at all. On the packaging, the client now wants the tagline on the front instead of the back — same size though. Plus can you do a quick business card to match?",
+    "expected": ["proposed_removal", "proposed_change", "new"]
+  },
+  {
+    "domain": "graphic design",
+    "included": "event poster series",
+    "parked": "merchandise mockups",
+    "message": "One more thing outside our agreement: can you design a roll-up banner to match the poster series for the venue? Quote it as an addition.",
+    "expected": ["new"]
+  },
+  {
+    "domain": "graphic design",
+    "included": "infographic for annual report",
+    "parked": "accessible colour variants",
+    "message": "Change the infographic headline font to the client's new brand typeface — they rebranded last week. Everything else in the infographic stays as is.",
+    "expected": ["proposed_change"]
+  },
+  {
+    "domain": "content writing",
+    "included": "eight SEO blog posts",
+    "parked": "email newsletter copy",
+    "message": "The eight blog posts are confirmed, please start on the first two this week as planned. Separately: dust off the newsletter copy idea, we want it now for the March send. And could you also write our LinkedIn company page 'About' section? Fresh ask.",
+    "expected": ["included", "reactivated", "new"]
+  },
+  {
+    "domain": "content writing",
+    "included": "website homepage copy",
+    "parked": "case study library",
+    "message": "One small thing on the homepage copy — swap the hero headline to lead with 'carbon neutral' instead of 'fast delivery', client insists. Everything else stands as agreed.",
+    "expected": ["proposed_change"]
+  },
+  {
+    "domain": "content writing",
+    "included": "product description batch",
+    "parked": "video scripts",
+    "message": "Just checking in — the product descriptions are still going ahead unchanged, yes? No tweaks needed from us at this stage.",
+    "expected": ["included"]
+  },
+  {
+    "domain": "content writing",
+    "included": "whitepaper ghostwriting",
+    "parked": "press release distribution",
+    "message": "Cut the press release distribution, we're handling comms in-house now. The whitepaper's tone needs to shift from formal to conversational throughout — our new CEO hates corporate speak. Also add a section on pricing strategy, that's completely new.",
+    "expected": ["proposed_removal", "proposed_change", "new"]
+  },
+  {
+    "domain": "content writing",
+    "included": "monthly content calendar",
+    "parked": "podcast show notes",
+    "message": "Could you also draft captions for our monthly Instagram carousel? New item, nothing like it was in the original brief.",
+    "expected": ["new"]
+  },
+  {
+    "domain": "mobile app development",
+    "included": "iOS app beta build",
+    "parked": "Android version",
+    "message": "The iOS beta is a go, unchanged from the plan. Android is happening after all — budget cleared yesterday. And we need an app store listing with screenshots written up, nobody scoped that yet so treat it as new work.",
+    "expected": ["included", "reactivated", "new"]
+  },
+  {
+    "domain": "mobile app development",
+    "included": "push notification system",
+    "parked": "offline mode",
+    "message": "Take offline mode out entirely please — the backend team says it's not feasible this quarter, so remove it from the plan and the invoice.",
+    "expected": ["proposed_removal"]
+  },
+  {
+    "domain": "mobile app development",
+    "included": "user onboarding flow",
+    "parked": "in-app referral program",
+    "message": "Quick sanity check before standup: onboarding flow is still the three screens we agreed on, right? Nothing new from our side.",
+    "expected": ["included"]
+  },
+  {
+    "domain": "mobile app development",
+    "included": "payment integration",
+    "parked": "biometric login",
+    "message": "Can the payment screen support Apple Pay alongside cards? That's a change to what we signed off. Also revisit the biometric login — user testing showed people want it. And one totally separate thing: can the app show a daily streak counter? Never talked about that.",
+    "expected": ["proposed_change", "reactivated", "new"]
+  },
+  {
+    "domain": "mobile app development",
+    "included": "admin dashboard web view",
+    "parked": "analytics event tracking",
+    "message": "So about the dashboard — does it include CSV export or not? The spec and your last email seem to disagree and I don't want surprises. Also, are we still leaving analytics tracking out? Some of the team are pushing to add it back.",
+    "expected": ["needs_review", "needs_review"]
+  },
+  {
+    "domain": "video production",
+    "included": "two-minute brand film",
+    "parked": "30-second cutdown",
+    "message": "The brand film itself is locked, please don't change a thing. Do bring back the 30-second cutdown though, our media buyer needs it. Oh — and a set of six vertical clips for TikTok, that's brand new work so quote it separately.",
+    "expected": ["included", "reactivated", "new"]
+  },
+  {
+    "domain": "video production",
+    "included": "product demo video shoot",
+    "parked": "behind-the-scenes footage",
+    "message": "Quick confirmation that the demo shoot is still happening on the 14th as planned with the same shot list. Nothing's changed on our end.",
+    "expected": ["included"]
+  },
+  {
+    "domain": "video production",
+    "included": "subtitled interview edit",
+    "parked": "drone flyover shots",
+    "message": "Drop the drone shots completely, the weather killed that plan and we won't reschedule. For the interview edit, replace the current background track with something more upbeat — the client found it depressing. And they now want a thumbnail image too.",
+    "expected": ["proposed_removal", "proposed_change", "new"]
+  },
+  {
+    "domain": "video production",
+    "included": "animated explainer video",
+    "parked": "localised voiceover versions",
+    "message": "The explainer stays as scoped — script, style, length, all of it. On the localised voiceovers: could we do just German and French first, or does that complicate things? Half thinking out loud here.",
+    "expected": ["included", "needs_review"]
+  },
+  {
+    "domain": "video production",
+    "included": "event highlight reel",
+    "parked": "speaker interview series",
+    "message": "Trim the highlight reel down to 90 seconds instead of the two minutes we agreed — the social team wants shorter. Nothing else changes.",
+    "expected": ["proposed_change"]
+  }
+]

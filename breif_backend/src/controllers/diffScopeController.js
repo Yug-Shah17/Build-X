@@ -4,7 +4,7 @@ const {
 } = require("../services/diffScopeService");
 const { diffScopeRequestSchema } = require("../validation/schemas");
 const AppError = require("../errors/AppError");
-const { draftQuestions, draftReply } = require("../services/followUpReply");
+const { composeQuestions, composeReply } = require("../services/followUpReply");
 async function diffScope(req, res) {
   const parsed = snapshotRequest.or(diffScopeRequestSchema).safeParse(req.body);
   if (!parsed.success)
@@ -16,11 +16,10 @@ async function diffScope(req, res) {
   const data = compareScope(parsed.data);
   if (parsed.data.snapshot && req.get("X-BriefReady-Reply") === "draft") {
     const tone = req.get("X-BriefReady-Tone");
-    if (tone) {
-      data.reply = await draftReply(data.changes, tone, req.get("X-BriefReady-Variant") === "1");
-    } else {
-      data.questions = await draftQuestions(data.changes);
-    }
+    const result = tone
+      ? await composeReply(data.changes, tone, req.get("X-BriefReady-Variant") === "1")
+      : await composeQuestions(data.changes);
+    Object.assign(data, result ?? (tone ? { reply: null } : { questions: null }));
   }
   res.json({ data });
 }

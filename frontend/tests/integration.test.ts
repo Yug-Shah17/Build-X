@@ -385,3 +385,34 @@ test("follow-up requests drafting and preserves a new request verdict", async t 
   assert.equal(out.asks[0].verdict, "new");
   assert.ok(out.reply.includes(question));
 });
+
+test("Adaption is identified for both the draft and a verified reply", async t => {
+  const draft = projectDraft(analyzeData({provider:"adaption"}), message);
+  assert.match(draft.notice, /Adaption/);
+  t.mock.method(globalThis, "fetch", async () => Response.json({data: {
+    version:1, provider:"adaption", reply:"The catalogue is new. Which products matter most?",
+    changes:[{newQuote:"Add a catalogue",matchedId:null,verdict:"new",reason:"Extra work"}]
+  }}));
+  const out = await (await forward("http://localhost:5000","Add a catalogue",snap())).json();
+  assert.equal(out.source,"adaption");
+});
+
+test("an invalid match cannot authorize the model's reply", async t => {
+  t.mock.method(globalThis, "fetch", async () => Response.json({data: {
+    version:1, provider:"adaption", reply:"The catalogue is covered. Which products matter most?",
+    changes:[{newQuote:"Add a catalogue",matchedId:"missing",verdict:"included",reason:"In brief"}]
+  }}));
+  const out = await (await forward("http://localhost:5000","Add a catalogue",snap())).json();
+  assert.equal(out.source,"rules");
+  assert.doesNotMatch(out.reply,/covered/);
+});
+
+test("a genuine quote cannot authorize an unrelated task or a short confirmation", () => {
+  const row = analyzeData().requirements[0];
+  const unrelated = {...row,text:"free maintenance"};
+  assert.throws(() => projectDraft(analyzeData({requirements:[unrelated]}),message), /evidence/);
+  const short = {...row, text:"form",quote:"form",start:16};
+  const result = projectDraft(analyzeData({requirements:[short]}),message);
+  assert.equal(result.items[0].status,"unclear");
+  assert.equal(result.items[0].action,null);
+});

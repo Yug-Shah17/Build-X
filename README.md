@@ -4,7 +4,7 @@
 
 **Turn a client message into a project brief you can defend, line by line.**
 
-[Try BriefReady](https://briefready-buildx.vercel.app/) · [Walk through an example](#the-word-that-changes-the-quote) · [Explore the API](breif_backend/src/routes/apiRoutes.js)
+[Open the hosted demo](https://briefready-buildx.vercel.app/) · [Walk through an example](#the-word-that-changes-the-quote) · [Explore the API](breif_backend/src/routes/apiRoutes.js)
 
 </div>
 
@@ -42,7 +42,7 @@ Each object marks a different decision. The printer turns a conversation into a 
 
 ## Under the hood
 
-The live app uses Next.js, TypeScript, Express and Gemini. The backend checks quoted evidence against the original message. A follow-up is compared with the reviewed brief, so your decisions matter. If a generated reply fails validation, the app can fall back to a rules-based draft.
+BriefReady uses Next.js, TypeScript and Express. Gemini is the default AI provider. The backend checks quoted evidence against the original message. A follow-up is compared with the reviewed brief, so your decisions matter. If a generated reply fails validation, the app can fall back to a rules-based draft.
 
 **You stay in control.** No sign-in is required. Copying a reply never sends it. Treat shared brief links as private and remove sensitive client details before testing.
 
@@ -67,11 +67,41 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000). The example configuration points the Next.js routes to [localhost:5001](http://localhost:5001/health). Keep the Gemini key on the backend. For separate deployments, set `BRIEFREADY_API_URL` to the deployed API origin in the frontend environment.
+Open [localhost:3000](http://localhost:3000). The example configuration points the Next.js routes to [localhost:5001](http://localhost:5001/health). Keep provider keys on the backend. For separate deployments, set `BRIEFREADY_API_URL` to the deployed API origin in the frontend environment.
+
+### Optional AI providers
+
+Set `BRIEFREADY_AI_PROVIDER` in `breif_backend/.env`. Keep the frontend connected to Express through `BRIEFREADY_API_URL`.
+
+| Mode | Backend keys | Behavior |
+|---|---|---|
+| `gemini` (default) | `GEMINI_API_KEY` | Uses only Gemini. |
+| `adaption` | `ADAPTION_API_KEY` | Uses GLM 5.3 Flash for brief analysis and reply drafting. |
+| `gemini-fallback` | Both | Tries Gemini first. After a 502, 503 or 504, the same prompt may go to Adaption once. Both services may charge for usage. |
+
+Use synthetic messages when testing. Remove identifying details from client messages and follow-ups. Adaption accepts one active request per backend process here. A 429 or 503 starts at least a minute of cooldown in that process. Separate servers and OPPI can still compete for the same account quota.
+
+The standalone Next.js Gemini client makes one attempt. If the API rate-limits analysis, the page can run a labelled local keyword review, leaving all work unconfirmed. The comparison itself uses the saved decisions and source quotes. An unavailable provider or a rejected reply can trigger local wording. Check all suggestions before sending anything.
+
+### Local follow-up checks
+
+The Round 2 walkthrough uses screenshots from earlier local checks. With “Contact form” included, try “Please leave the contact form as it is.” Then try “Keep the contact form?” and “Leave the contact form with uploads as it is.” Only the first should be confirmed. The offline smoke test runs these messages through Next.js and Express with a simulated provider failure.
+
+The 25 synthetic development messages produced 11 exact ordered matches. The comparison found 3 of 11 expected inclusions. The separate examples above are targeted regressions. The local fallback and Express use different rules and can disagree on other messages.
 
 ### Checks
 
 Run `npm test` inside each directory. In `frontend`, also run `npm run typecheck` and `npm run build`. The [frontend tests](frontend/tests) cover brief editing, questions, shared links and follow-up comparisons. The [backend tests](breif_backend/test) cover request validation, evidence and provider failures.
+
+From the repository root, run these additional checks without a live model.
+
+```sh
+node breif_backend/scripts/check-followups.js
+FRESH=1 node breif_backend/scripts/check-followups.js
+(cd frontend && node_modules/.bin/tsx scripts/round2-smoke.mjs)
+```
+
+The first two commands score the development and fresh synthetic examples separately. See the [judge walkthrough and error breakdown](docs/DEMO.md). The last command exercises both Next.js routes and the Express API with simulated analysis and a reply outage. See the [Round 2 walkthrough](docs/BriefReady-Round-2.pdf) for the demo and limitations.
 
 ### API
 
