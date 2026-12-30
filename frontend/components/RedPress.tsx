@@ -2,7 +2,7 @@ import { deskMotion } from "./machineMotion";
 import Image from "next/image";
 import {useState, useRef, useMemo, useLayoutEffect, type RefObject} from "react";
 import {ArrowRight, Clipboard, ChevronDown, X, Maximize2, ShieldCheck, Asterisk} from "lucide-react";
-import {annotations,examples} from "@/lib/annotations";
+import {annotations,examples,messageHighlights} from "@/lib/annotations";
 import {MAX_INPUT} from "@/lib/core";
 import machine from "./red-press.png";
 
@@ -17,6 +17,7 @@ export default function RedPress({text,field,busy,printing,error,edit,paste,prin
   const expand = useRef<HTMLDialogElement>(null);
   const overlay = useRef<HTMLDivElement>(null);
   const hits = useMemo(()=>annotations(text),[text]);
+  const parts = useMemo(()=>messageHighlights(text,hits),[text,hits]);
   const current = hits[index] ?? hits[0];
   const example = examples.find(x=>x.text===text);
   const count = hits.length;
@@ -50,8 +51,9 @@ export default function RedPress({text,field,busy,printing,error,edit,paste,prin
           </div>
           <div className="ink-field compact">
             <div className="ink-copy" aria-hidden="true" ref={overlay}>
-              {hits.map((h,i)=><span key={h.start}>{text.slice(i?hits[i-1].end:0,h.start)}<mark className={h.color+(current===h?' chosen':'')}>{text.slice(h.start,h.end)}</mark></span>)}
-              {text.slice(hits.at(-1)?.end??0)}{"\u200b"}
+              {parts.map(p=>p.color ? <mark key={p.start} data-ink={p.color} data-flag={p.flag ? "" : undefined}
+                className={p.flag && current===p.flag ? "chosen" : undefined}>{p.text}</mark> : p.text)}
+              {"\u200b"}
             </div>
             <textarea id="message" ref={field} aria-describedby="press-info" aria-invalid={!!error}
               maxLength={MAX_INPUT} disabled={busy} spellCheck={false}
@@ -60,7 +62,7 @@ export default function RedPress({text,field,busy,printing,error,edit,paste,prin
               onKeyDown={e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();print()}}}
               onPointerMove={e=>{
                 if (e.pointerType!=="mouse" || !overlay.current || hits.length>50) return;
-                const marks = overlay.current.querySelectorAll("mark");
+                const marks = overlay.current.querySelectorAll("mark[data-flag]");
                 const over = Array.from(marks).findIndex(m=>Array.from(m.getClientRects()).some(r=>
                   e.clientX>=r.left && e.clientX<r.right && e.clientY>=r.top && e.clientY<r.bottom));
                 if(over>=0)setIndex(over);
@@ -101,7 +103,7 @@ export default function RedPress({text,field,busy,printing,error,edit,paste,prin
         </div>
       </div>
       <div className="margin-note" aria-live="polite">
-        {current ? <><button onClick={next} aria-label="Next phrase to clarify"><mark className={current.color}>“{text.slice(current.start,current.end)}”</mark><ArrowRight/>{current.label}</button>
+        {current ? <><button onClick={next} aria-label="Next phrase to clarify"><mark data-ink={current.color}>“{text.slice(current.start,current.end)}”</mark><ArrowRight/>{current.label}</button>
           <p>“{current.question}”</p></>:<><b>What to look for</b><p>Vague dates, optional work and missing details.</p></>}
       </div>
     </div>

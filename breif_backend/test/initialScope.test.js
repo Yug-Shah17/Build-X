@@ -104,3 +104,37 @@ test("the configured API finds six ambiguity categories with exact offsets even 
     assert.ok(issue.question.endsWith("?"));
   }
 });
+
+test("a paraphrased or omitted opening request survives a partial draft using exact source evidence", async () => {
+  const message = "Hi, I need a website for my business, something modern and classy, like the big brands. Customer should be able to do stuff online, budget is flexible-ish.";
+  const quote = "I need a website for my business";
+  for (const asks of [[item(quote, "business website")], [], [item(quote, "website")], [item("website")]]) {
+    model = {...draft(...asks), unclearTerms:[{
+      term:"do stuff online", quote:"Customer should be able to do stuff online", explanation:"Unspecified actions"
+    }]};
+    const response = await fetch("http://127.0.0.1:" + server.address().port + "/api/analyze", {
+      method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({message})
+    });
+    const {data} = await response.json();
+    assert.equal(response.status, 200);
+    assert.deepEqual(data.requirements.map(r => [r.text,r.status,r.quote]), [["website","explicit",quote]]);
+    const r = data.requirements[0];
+    assert.equal(message.slice(r.start,r.end), quote);
+    assert.deepEqual(data.checklist,[{requirementId:r.id,text:"website",checked:false}]);
+    if (asks[0]?.ask === "business website") assert.equal(data.state,"partial");
+  }
+});
+
+test("recover only direct requests, never guesses, disputed work or constraints", () => {
+  for (const start of [
+    "Maybe I need a website.", "I need a website if funding arrives.",
+    "I need a website, but not now.", "I need a website. Cancel the website.",
+    "I need a website or an app.", "I need a website?", "I need a website audit.",
+    "I need a website, only if approved.", "I need a budget.", "I need a website. Actually skip it."
+  ]) {
+    const d=buildDraft(start+" Add a contact form.",draft(item("contact form")));
+    assert.deepEqual(d.checklist.map(c=>c.text),["contact form"],start);
+  }
+  const d=buildDraft("Hello, we need a new landing page. Add a contact form.",draft(item("contact form")));
+  assert.ok(d.requirements.some(r=>r.text==="new landing page" && r.status==="explicit"));
+});

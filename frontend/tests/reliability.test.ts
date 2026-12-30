@@ -130,3 +130,10 @@ test("offline extraction preserves both sides of a direct contradiction in eithe
     assert.equal(openQuestions(restored.items).filter(q=>/contact form/i.test(q)).length,1);
   }
 });
+
+test("offline review keeps the website request after a greeting without confirming it", async () => {
+  const {fallback} = await import("../lib/core");
+  const message = "Hi, I need a website for my business, something modern and classy, like the big brands. Customer should be able to do stuff online, budget is flexible-ish.";
+  const tasks = fallback(message).filter(i=>i.kind==="deliverable");
+  assert.deepEqual(tasks.map(i=>[i.quote,i.action,i.status]),[["I need a website for my business",null,"unclear"]]);
+});

@@ -94,6 +94,22 @@ function conflictingInstruction(clauses, requirement) {
   });
 }
 
+function openingRequest(message) {
+  const first = message.trimStart().replace(/^(?:hi|hello|hey)[,!]?\s+/i, "").split(/[.!;\n]/, 1)[0];
+  const quote = first.split(/,\s*something\b/i, 1)[0].trim();
+  const subject = quote.match(/^(?:i|we)\s+(?:need|want)\s+an?\s+(.+)$/i);
+  if (!subject || quote.length > 600 || classify(first) !== "explicit") return;
+  const ask = subject[1].replace(/ for (?:my|our|the) [\p{L}'’-]+(?: [\p{L}'’-]+){0,2}$/iu, "");
+  const noun = ask.replace(/^new /i, "").toLowerCase();
+  const deliverables = ["website", "landing page", "contact form", "mobile app", "logo", "brochure", "poster", "video", "newsletter", "menu"];
+  if (
+    !deliverables.includes(noun) ||
+    /\b(?:but|only|except|forget|scratch|drop|instead|rather|changed|example|consider|depending|assuming|can['’]t|no|cancel|skip|ignore|remove|exclude|actually|not|don['’]t|never)\b/i.test(message) ||
+    message.toLowerCase().split(noun).length !== 2
+  ) return;
+  return { ask, quote };
+}
+
 function buildDraft(message, result) {
   const parsed = envelope.safeParse(result);
   if (!parsed.success) throw invalid();
@@ -159,6 +175,7 @@ function buildDraft(message, result) {
         });
     },
   );
+  const opening = openingRequest(message);
   for (const raw of parsed.data.asks) {
     const row = analysisResultSchema.shape.asks.element.safeParse(raw);
     if (!row.success) {
@@ -185,8 +202,10 @@ function buildDraft(message, result) {
     if (/^(etc|and more|and so on|stuff like|or something)[.,!?]*$/.test(key)) continue;
     const context = isolateRequest(clause.text, ask.trim());
     const shortQuote = quote.trim().replace(/\s+/g, " ").length < 8;
-    const localQuote = context.includes(quote) && !(shortQuote && context.trim().length <= 600)
-      ? quote : context.trim();
+    const localQuote = shortQuote && opening?.quote.includes(quote) && start < message.indexOf(opening.quote) + opening.quote.length
+      ? opening.quote
+      : context.includes(quote) && !(shortQuote && context.trim().length <= 600)
+        ? quote : context.trim();
     let decision = classify(context, status);
     if (
       /\b(?:already have|already own|used to|for example|example only|we have|ignore|disregard)\b/i.test(
@@ -229,6 +248,18 @@ function buildDraft(message, result) {
         decision === "explicit" ? localQuote : context.trim(),
       ),
     });
+  }
+  if (opening && requirements.length < 30) {
+    const span = evidence(message, opening.quote);
+    const covered = requirements.some(r => r.start < span.end && r.end > span.start);
+    if (!covered)
+      requirements.push({
+        id: "r" + (requirements.length + 1),
+        text: opening.ask,
+        status: "explicit",
+        kind: "deliverable",
+        ...span,
+      });
   }
   for (const r of requirements) {
     const conflict = conflictingInstruction(clauses, r);
