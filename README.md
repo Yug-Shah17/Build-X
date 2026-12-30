@@ -81,6 +81,8 @@ Set `BRIEFREADY_AI_PROVIDER` in `breif_backend/.env`. Keep the frontend connecte
 
 Use synthetic messages when testing. Remove identifying details from client messages and follow-ups. Adaption accepts one active request per backend process here. A 429 or 503 starts at least a minute of cooldown in that process. Separate servers and OPPI can still compete for the same account quota.
 
+In Gemini-only mode the Express API retries a Google 503 once after one second when enough time remains within the original deadline. It never retries a Google 429. Both can still surface as a 503 to the app. Check the API log for `Gemini 503 unavailable` or `Gemini 429` with the quota window when Google supplies one. These diagnostics omit client messages and raw provider errors.
+
 The standalone Next.js Gemini client makes one attempt. If the API rate-limits analysis, the page can run a labelled local keyword review, leaving all work unconfirmed. The comparison itself uses the saved decisions and source quotes. An unavailable provider or a rejected reply can trigger local wording. Check all suggestions before sending anything.
 
 ### Local follow-up checks

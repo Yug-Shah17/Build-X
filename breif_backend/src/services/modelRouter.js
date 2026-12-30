@@ -53,7 +53,10 @@ async function generate(prompt, timeoutMs = 16000) {
     if (!fallback && mode !== "gemini")
       throw new AppError("Unsupported draft configuration.", 503, "UNKNOWN_PROVIDER");
     try {
-      const value = await gemini.generateJson(prompt, { timeoutMs: fallback ? 6000 : timeoutMs });
+      const value = await gemini.generateJson(prompt, {
+        timeoutMs: fallback ? 6000 : timeoutMs,
+        retryUnavailable: !fallback,
+      });
       return { provider: "gemini", value };
     } catch (error) {
       if (!fallback || ![502, 503, 504].includes(error.status)) throw error;

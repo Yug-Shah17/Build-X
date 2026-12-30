@@ -34,6 +34,7 @@ test("a busy Gemini can fall back once and still validates actual quotes", async
   assert.equal(data.provider,"adaption");
   assert.deepEqual(data.requirements.map(i=>i.text),["cafe menus"]);
   assert.equal(primary.mock.callCount(),1);
+  assert.equal(primary.mock.calls[0].arguments[1].retryUnavailable, false);
   assert.equal(fetch.mock.callCount(),1);
 });
 test("default mode never sends a message to another provider", async t => {

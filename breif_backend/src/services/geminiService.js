@@ -1,7 +1,39 @@
 const { GoogleGenAI } = require("@google/genai");
+const { setTimeout: delay } = require("node:timers/promises");
 const AppError = require("../errors/AppError");
 
-async function generateJson(prompt, { client, timeoutMs = 15000 } = {}) {
+function quotaWindow(message) {
+  try {
+    const details = JSON.parse(message).error.details;
+    const ids = details.flatMap((d) => d.violations || []).map((v) => v.quotaId);
+    if (ids.some((id) => /perday/i.test(id))) return "daily";
+    if (ids.some((id) => /perminute/i.test(id))) return "minute";
+  } catch {
+    return "rate_limit";
+  }
+  return "rate_limit";
+}
+
+async function requestDraft(ai, request, deadline, retryUnavailable) {
+  const { abortSignal } = request.config;
+  const retryDelay = 1000;
+  for (let attempt = 1; ; attempt++) {
+    abortSignal.throwIfAborted();
+    try {
+      return await ai.models.generateContent(request);
+    } catch (error) {
+      if (![429, 503].includes(error.status)) throw error;
+      const reason = error.status === 429 ? quotaWindow(error.message) : "unavailable";
+      const retry = retryUnavailable && attempt === 1 && error.status === 503 &&
+        deadline - Date.now() > retryDelay + 3000;
+      console.warn("Gemini", error.status, reason, retry ? "retry" : "stop");
+      if (!retry) throw error;
+      await delay(retryDelay, undefined, { signal: abortSignal });
+    }
+  }
+}
+
+async function generateJson(prompt, { client, timeoutMs = 15000, retryUnavailable = true } = {}) {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     throw new AppError(
@@ -21,7 +53,7 @@ async function generateJson(prompt, { client, timeoutMs = 15000 } = {}) {
         httpOptions: { retryOptions: { attempts: 1 } },
       });
     const response = await Promise.race([
-      ai.models.generateContent({
+      requestDraft(ai, {
         model: process.env.GEMINI_MODEL || "gemini-3.5-flash-lite",
         contents: prompt,
         config: {
@@ -29,7 +61,7 @@ async function generateJson(prompt, { client, timeoutMs = 15000 } = {}) {
           maxOutputTokens: 6000,
           abortSignal: controller.signal,
         },
-      }),
+      }, Date.now() + timeoutMs, retryUnavailable),
       new Promise((_, reject) => {
         timer = setTimeout(() => {
           controller.abort();
