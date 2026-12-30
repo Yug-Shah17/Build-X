@@ -157,7 +157,7 @@ export default function ReplySheet({
 
         </div>
         <p className="reply-status" role="status">
-          {hasResult && (source === "gemini" ? "Gemini draft · " : "Local draft · ")}Nothing sent
+          {hasResult && (source === "gemini" ? "Gemini draft · " : source === "adaption" ? "Adaption draft · " : "Local draft · ")}Nothing sent
         </p>
 
         {onReset && hasResult ? (

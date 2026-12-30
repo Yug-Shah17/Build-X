@@ -44,7 +44,7 @@ export default function RedPress({text,field,busy,printing,error,edit,paste,prin
         <div className="chrome-shine" aria-hidden="true" />
         <div className="in-slip">
           <div className="slip-top">
-            <label htmlFor="message">Client message</label>
+            <label htmlFor="message">Insert client message<span aria-hidden="true"> ↓</span></label>
             <button disabled={busy} onClick={paste}><Clipboard/>Paste</button>
             <button aria-label="Expand message" disabled={busy} onClick={()=>expand.current?.showModal()}><Maximize2/></button>
           </div>
@@ -106,7 +106,7 @@ export default function RedPress({text,field,busy,printing,error,edit,paste,prin
       </div>
     </div>
     {error && <div role="alert" className="print-error">{error}</div>}
-    <div id="press-info" className="press-caption"><span><ShieldCheck/>Remove private details before sending your message to Gemini.</span><span>⌘ / Ctrl + Enter to generate</span></div>
+    <div id="press-info" className="press-caption"><span><ShieldCheck/>Remove private details before AI review (Gemini or Adaption).</span><span>⌘ / Ctrl + Enter to generate</span></div>
     <dialog ref={expand} aria-label="Edit client message">
       <h2>Client message</h2>
       <textarea aria-label="Expanded message" maxLength={MAX_INPUT} value={text} onChange={e=>change(e.target.value)}/>

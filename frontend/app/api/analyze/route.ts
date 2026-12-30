@@ -10,7 +10,7 @@ export async function POST(req: Request) {
   const { message } = body.data;
   if (process.env.BRIEFREADY_API_URL) {
     const response = await forward(process.env.BRIEFREADY_API_URL, message);
-    if (response.status !== 503 && response.status !== 502) return response;
+    if (![502, 503, 504].includes(response.status)) return response;
     return Response.json({
       items: fallback(message),
       source: "fallback",
@@ -18,9 +18,12 @@ export async function POST(req: Request) {
     });
   }
   try {
-    const out = await gemini('Extract project scope. Return {"confirmed":[{"title","quote","why","kind"}],"unclear":[same],"missing":[{"title","why"}]}. quote is copied character for character from the message. confirmed: only explicit, unconditional requests, titles adding nothing. unclear: subjective, conditional or undefined wording, including scannerFlags that matter. missing: undecided items such as budget, date, owner, platform. Never invent facts.',
+    const out = await gemini('Extract project scope. Return {"confirmed":[{"title","quote","why","kind"}],"unclear":[same],"missing":[{"title","why"}]}. quote is copied character for character from the message. confirmed: only explicit, unconditional requests, use a verbatim noun phrase within the quote as the title. unclear: subjective, conditional or undefined wording, including scannerFlags that matter. missing: undecided items such as budget, date, owner, platform. Never invent facts.',
       { message, scannerFlags: scan(message) });
-    const items = verify(message, Draft.parse(out));
+    const draft = Draft.parse(out);
+    draft.confirmed = draft.confirmed.filter(item => item.title.trim() &&
+      item.quote.toLowerCase().includes(item.title.trim().toLowerCase()));
+    const items = verify(message, draft);
     if (!items.length) throw new Error("AI returned nothing usable");
     return Response.json({ items, source: "gemini" });
   } catch (e) {

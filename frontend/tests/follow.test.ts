@@ -86,3 +86,52 @@ test("a greeting and budget expectation are not deliverables", () => {
     assert.ok(draft.includes(term));
   }
 });
+
+test("local comparison distinguishes unchanged scope from a question or expansion", () => {
+  const contact = demoItems().find(i => /contact form/i.test(i.title))!;
+  contact.action = "include";
+  for (const [message, verdict] of [
+    ["Keep the contact form?", "review"],
+    ["Keep the contact form for tomorrow.", "review"],
+    ["Keep the contact form this week.", "review"],
+    ["Keep the contact form by launch.", "review"],
+    ["Please leave the contact form as it is.", "confirmed"],
+    ["The contact form stays the same.", "confirmed"],
+    ["Keep the contact form exactly as before.", "confirmed"],
+    ["Leave the contact form with uploads as it is.", "review"],
+    ["The contact form stays the same?", "review"],
+  ]) {
+    assert.deepEqual(compare([contact], message).map(a => a.verdict), [verdict], message);
+  }
+});
+
+test("local fallback flags payment negotiations and reversals without hiding a separate addition", () => {
+  const contact = demoItems().find(i => /contact form/i.test(i.title))!;
+  contact.action = "include";
+  for (const [message, expected] of [
+    ["We want to pay in installments.", ["review"]],
+    ["Keep the contact form and remove the contact form.", ["review","review"]],
+    ["Keep the contact form and add a map.", ["confirmed","new"]],
+    ["Could customers pay online?", ["new"]],
+  ] as const) {
+    assert.deepEqual(compare([contact],message).map(a=>a.verdict), expected, message);
+  }
+});
+
+test("offline comparison keeps attached conditions with their work and separate sentences independent", () => {
+  const contact = demoItems().find(i=>i.title==="Contact form")!;
+  contact.action = "include";
+  for (const text of [
+    "Keep the contact form, but only if it stays free",
+    "Keep the contact form, provided we can pay later",
+    "Keep the contact form — only if the timeline holds",
+    "Keep the contact form, unless the price changes",
+    "If there is time, keep the contact form and add SMS",
+    "As long as the budget holds, keep the contact form",
+    "If possible, add an FAQ",
+  ]) {
+    const asks = compare([contact], text+". Add a podcast.");
+    assert.deepEqual(asks.map(a=>[a.verdict,a.phrase]),[["review",text],["new","Add a podcast"]]);
+    assert.doesNotMatch(reply(asks),/already includes/);
+  }
+});

@@ -286,3 +286,39 @@ test("full drafts require two grounded sentences without promises or invented te
     assert.equal(await draftReply(changes,"professional"),null);
   }
 });
+
+test("standalone scope restatements preserve evidence and distinguish questions", async () => {
+  const row = { id: "form", text: "Contact form", quote: "a contact form", decision: "include" };
+  for (const [newMessage, expected] of [
+    ["Keep the contact form?", "needs_review"],
+    ["Please leave the contact form as it is.", "included"],
+    ["The contact form stays the same.", "included"],
+    ["Keep the contact form exactly as before.", "included"],
+    ["The contact form stays the same?", "needs_review"],
+    ["Maybe leave the contact form as it is.", "needs_review"],
+    ["Leave the contact form as it is if hosting is free.", "needs_review"],
+    ["Leave the contact form with file uploads as it is.", "needs_review"],
+    ["The contact form stays the same for the original fee.", "needs_review"],
+  ]) {
+    const { data } = await post({ version: 1, snapshot: [row], newMessage }, "diff-scope");
+    assert.deepEqual(data.changes.map(c => c.verdict), [expected], newMessage);
+    assert.equal(data.changes[0].newQuote, newMessage.slice(0, -1));
+    assert.equal(data.changes[0].oldQuote, row.quote);
+  }
+});
+
+test("payment terms and contradictory instructions stay out of agreed work", async () => {
+  const snapshot = [{id:"a", text:"contact form", quote:"a contact form", decision:"include"}];
+  for (const [newMessage, expected] of [
+    ["We want to pay in installments.", ["needs_review"]],
+    ["We need to pay 50% upfront.", ["needs_review"]],
+    ["Please add a payment gateway.", ["new"]],
+    ["Can customers pay online?", ["new"]],
+    ["Keep the contact form and remove the contact form.", ["needs_review","proposed_removal"]],
+    ["Cancel the contact form. Keep the contact form.", ["proposed_removal","needs_review"]],
+    ["Keep the contact form and add a map.", ["included","new"]],
+  ]) {
+    const { data } = await post({version:1, snapshot, newMessage}, "diff-scope");
+    assert.deepEqual(data.changes.map(c => c.verdict), expected, newMessage);
+  }
+});
